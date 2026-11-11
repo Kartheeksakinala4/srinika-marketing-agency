@@ -1,103 +1,139 @@
 import Image from "next/image";
+import type { Metadata } from "next";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
+import { CaseStudyCards } from "@/components/sections/CaseStudyCards";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { ServiceCards } from "@/components/sections/ServiceCards";
+import { TestimonialCards } from "@/components/sections/TestimonialCards";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  HOME_CASE_STUDIES,
+  HOME_CTA,
+  HOME_HERO,
+  HOME_PROCESS,
+  HOME_RESULTS,
+  HOME_SERVICES,
+  HOME_TESTIMONIALS,
+} from "@/content/home";
+import { PAGE_SEO } from "@/content/seo";
+import { telLink, whatsappLink } from "@/content/site";
+import { buildMetadata, webPageJsonLd } from "@/lib/seo";
 
-export default function Home() {
+export const metadata: Metadata = buildMetadata(PAGE_SEO.home);
+
+// Mobile order of the stats on the original site: 250+, 24/7, 95%.
+const mobileOrder = ["order-1", "order-3 desk:order-2", "order-2 desk:order-3"];
+
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      {/* Hero — 135° gradient #1e105a → #7c3aed */}
+      <section id="hero" className="bg-[linear-gradient(135deg,#1e105a,#7c3aed)]">
+        <Container className="flex min-h-[631px] flex-col items-center py-[76px] text-center desk:min-h-[588px] desk:pt-[84px] desk:pb-[82px]">
+          <p className="text-hero-label">{HOME_HERO.eyebrow}</p>
+          <h1 className="mt-3 text-page desk:mt-10 desk:text-[62px] desk:leading-[1.3]">{HOME_HERO.title}</h1>
+          <p className="mt-3 max-w-[878px] text-page desk:mt-[42px]">{HOME_HERO.text}</p>
+          <Button href={telLink} className="mt-3 desk:mt-[43px]">
+            {HOME_HERO.button}
+          </Button>
+        </Container>
+      </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      {/* Results that matter */}
+      <section id="proof" className="bg-page">
+        <Container className="pt-[52px] pb-6 desk:pt-[54px] desk:pb-[60px]">
+          <Eyebrow className="text-center">{HOME_RESULTS.eyebrow}</Eyebrow>
+          <h2 className="mt-3 text-center text-ink desk:mt-11 desk:pl-[84px] desk:text-left">{HOME_RESULTS.title}</h2>
+
+          <div className="mt-3 grid gap-6 desk:mt-10 desk:grid-cols-2 desk:items-start">
+            <div className="text-center desk:pl-20 desk:text-left">
+              <p className="desk:pl-[9px]">{HOME_RESULTS.text}</p>
+              <dl className="mt-6 flex flex-col gap-6 desk:mt-[68px] desk:gap-[50px]">
+                {HOME_RESULTS.stats.map((stat, i) => (
+                  <div key={stat.value} className={`flex flex-col-reverse ${mobileOrder[i]}`}>
+                    <dt className="text-body-small mt-3 text-indigo desk:mt-6">{stat.label}</dt>
+                    <dd className={`font-heading text-[34px] leading-[1.15] font-medium desk:text-[52px] ${i === 0 ? "text-ink" : "text-indigo"}`}>
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="group mx-auto mb-6 w-full max-w-[612px] overflow-hidden rounded-lg shadow-image desk:mb-0 desk:h-[600px]">
+              <Image
+                src={HOME_RESULTS.image.src}
+                alt={HOME_RESULTS.image.alt}
+                width={1536}
+                height={1024}
+                sizes="(min-width: 920px) 612px, 100vw"
+                className="h-[437px] w-full object-cover transition-transform duration-500 group-hover:scale-105 desk:h-full"
+              />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Services preview */}
+      <section id="services" className="bg-page">
+        <Container className="pt-[52px] desk:pt-[88px]">
+          <SectionHeading
+            eyebrow={HOME_SERVICES.eyebrow}
+            title={HOME_SERVICES.title}
+            titleClassName="mx-auto max-w-[1092px] desk:mt-[22px]"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <ServiceCards cards={HOME_SERVICES.cards} viewMore={HOME_SERVICES.viewMore} />
+        </Container>
+      </section>
+
+      {/* Process */}
+      <section id="process" className="bg-page">
+        <Container className="pt-[52px] desk:pt-14">
+          <SectionHeading eyebrow={HOME_PROCESS.eyebrow} title={HOME_PROCESS.title} />
+          <ProcessSteps steps={HOME_PROCESS.steps} />
+        </Container>
+      </section>
+
+      {/* Case studies */}
+      <section id="case-studies" className="bg-page">
+        <Container className="pt-6 pb-4 desk:pt-[70px] desk:pb-0">
+          <SectionHeading
+            eyebrow={HOME_CASE_STUDIES.eyebrow}
+            title={HOME_CASE_STUDIES.title}
+            intro={HOME_CASE_STUDIES.intro}
+            titleClassName="desk:mt-6"
+            introClassName="text-ink desk:mt-9"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <CaseStudyCards items={HOME_CASE_STUDIES.items} />
+        </Container>
+      </section>
+
+      {/* Testimonials */}
+      <section id="testimonials" className="bg-page">
+        <Container className="pt-6 pb-10 desk:pt-[52px] desk:pb-[77px]">
+          <SectionHeading
+            eyebrow={HOME_TESTIMONIALS.eyebrow}
+            title={HOME_TESTIMONIALS.title}
+            intro={HOME_TESTIMONIALS.intro}
+            titleClassName="desk:-mt-1"
+            introClassName="mx-auto max-w-[1018px] desk:mt-4"
           />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          <div className="mt-6 desk:mt-11">
+            <TestimonialCards items={HOME_TESTIMONIALS.items} />
+          </div>
+        </Container>
+      </section>
+
+      <CtaBand
+        title={HOME_CTA.title}
+        text={HOME_CTA.text}
+        button={{ label: HOME_CTA.button, href: whatsappLink(HOME_CTA.whatsappMessage), external: true }}
+      />
+
+      <JsonLd data={webPageJsonLd(PAGE_SEO.home)} />
+    </>
   );
 }

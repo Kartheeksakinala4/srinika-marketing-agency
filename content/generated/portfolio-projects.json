@@ -1,0 +1,109 @@
+[
+  {
+    "number": "01",
+    "title": "JSK Enterprises Website & Digital Marketing",
+    "image": "/images/portfolio-jsk-enterprises-website.jpg",
+    "imageAlt": "JSK Enterprises website",
+    "client": "JSK Enterprises",
+    "location": "Hyderabad, Telangana",
+    "duration": "3 Months",
+    "tags": [
+      "Website Design & Development",
+      "SEO",
+      "GBP Optimization",
+      "Google Ads",
+      "Meta Ads",
+      "Content Writing",
+      "Graphic Design"
+    ],
+    "blocks": [
+      {
+        "title": "Challenge",
+        "text": "The client had limited online visibility, no professionally optimized website, and inconsistent lead generation from digital channels."
+      },
+      {
+        "title": "Solution",
+        "text": "Developed a responsive website, implemented on-page SEO, optimized Google Business Profile, created Meta & Google Ads campaigns, and designed marketing creatives."
+      },
+      {
+        "title": "Results",
+        "items": [
+          "3x increase in website traffic",
+          "Improved Google Business Profile visibility",
+          "Consistent lead generation",
+          "Higher customer engagement",
+          "Stronger online brand presence"
+        ]
+      }
+    ]
+  },
+  {
+    "number": "02",
+    "title": "Dr. Vindhya Clinic Digital Branding",
+    "image": "/images/portfolio-dr-vindhya-website.jpg",
+    "imageAlt": "Dr. Vindhya Clinic website",
+    "client": "Dr. Vindhya Clinic",
+    "location": "Hyderabad",
+    "duration": "2 Months",
+    "tags": [
+      "Website Development",
+      "Local SEO",
+      "Google Business Profile",
+      "Branding",
+      "Social Media Marketing"
+    ],
+    "blocks": [
+      {
+        "title": "Challenge",
+        "text": "The clinic had low online visibility and relied primarily on word-of-mouth referrals."
+      },
+      {
+        "title": "Solution",
+        "text": "Created a professional website, optimized Google Business Profile, implemented Local SEO, and established a consistent social media presence."
+      },
+      {
+        "title": "Results",
+        "items": [
+          "Improved Google Maps visibility",
+          "Increase in appointment enquiries",
+          "Stronger local brand recognition",
+          "Higher organic search traffic"
+        ]
+      }
+    ]
+  },
+  {
+    "number": "03",
+    "title": "Harika Constructions Digital Presence",
+    "image": "/images/portfolio-harika-construction-website.jpg",
+    "imageAlt": "Harika Constructions website",
+    "client": "Harika Constructions",
+    "location": "Hyderabad",
+    "duration": "2 Months",
+    "tags": [
+      "Website Design",
+      "SEO",
+      "Social Media Marketing",
+      "Graphic Design"
+    ],
+    "blocks": [
+      {
+        "title": "Challenge",
+        "text": "The company had no professional online presence to showcase completed projects and attract new customers."
+      },
+      {
+        "title": "Solution",
+        "text": "Designed a modern website, created project galleries, optimized SEO, and produced social media content highlighting completed construction work."
+      },
+      {
+        "title": "Results",
+        "items": [
+          "Enhanced online credibility",
+          "Increased project enquiries",
+          "Improved search rankings",
+          "Better customer engagement"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,382 @@
+{
+  "eyebrow": "Our Services",
+  "title": "Complete Digital Marketing Solutions for Every Business",
+  "intro": "At Srinika Marketing Agency, we provide end-to-end digital marketing services designed to increase your online visibility, generate qualified leads, and accelerate business growth. Our strategies are data-driven, customized, and focused on delivering measurable results.",
+  "groups": [
+    {
+      "title": "Digital Marketing",
+      "cards": [
+        {
+          "icon": "🔍",
+          "title": "SEO",
+          "description": "On-page, off-page, technical SEO",
+          "accent": "purple",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "On-page & technical SEO",
+                "Off-page SEO & link building",
+                "Keyword research & competitor analysis",
+                "Monthly performance reporting"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Organic traffic compounds over time and costs less per lead than paid ads, helping you show up when customers are already searching."
+            },
+            {
+              "title": "Our Process",
+              "text": "Site audit → Keyword research → On-page & technical fixes → Content & link building → Monthly reporting"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "SEMrush",
+                "Search Console",
+                "Google Analytics",
+                "Screaming Frog"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "📍",
+          "title": "Google Business Profile",
+          "description": "Local SEO and review growth",
+          "accent": "purple",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Profile setup & optimization",
+                "Review generation strategy",
+                "Local citation building",
+                "\"Near me\" keyword targeting"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Most local customers check Google Maps before calling — a well-optimized profile means more calls, directions, and walk-ins."
+            },
+            {
+              "title": "Our Process",
+              "text": "Profile audit → Optimization → Review strategy setup → Ongoing posts & monitoring"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "Google Business Profile",
+                "Local Falcon"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "🅶",
+          "title": "Google Ads",
+          "description": "Search, display, performance max",
+          "accent": "purple",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Search campaigns",
+                "Display & remarketing campaigns",
+                "Performance Max campaigns",
+                "Conversion tracking setup"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Instant visibility on Google, with full tracking so you know exactly what your ad spend is generating."
+            },
+            {
+              "title": "Our Process",
+              "text": "Account audit → Keyword & audience research → Campaign build → Launch & optimize → Weekly reports"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "Google Ads Manager",
+                "Tag Manager",
+                "GA4"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "📱",
+          "title": "Meta Ads",
+          "description": "Facebook and Instagram campaigns",
+          "accent": "purple",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Audience research & targeting",
+                "Ad creative & copywriting",
+                "Retargeting campaigns",
+                "Pixel setup & tracking"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Reach highly specific audiences with visual storytelling — especially strong for e-commerce and lead generation."
+            },
+            {
+              "title": "Our Process",
+              "text": "Pixel/account setup → Audience & creative strategy → Launch → A/B testing → Optimization & reporting"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "Meta Business Suite",
+                "Ads Manager",
+                "Canva"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "👥",
+          "title": "Social media management",
+          "description": "Content, calendar, engagement",
+          "accent": "purple",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Content calendar & strategy",
+                "Post design & copywriting",
+                "Community management",
+                "Monthly performance reports"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Consistent presence builds trust and keeps your brand top-of-mind before a customer is ready to buy."
+            },
+            {
+              "title": "Our Process",
+              "text": "Brand audit & content pillars → Monthly calendar → Content creation → Posting & engagement → Reporting"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "Canva",
+                "Meta Business Suite",
+                "Buffer"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "▶️",
+          "title": "YouTube marketing",
+          "description": "Video SEO and channel growth",
+          "accent": "purple",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Channel setup & optimization",
+                "Video SEO (titles, tags, thumbnails)",
+                "Content strategy",
+                "Growth & analytics tracking"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Videos rank on both YouTube and Google, giving your content two ways to be discovered instead of one."
+            },
+            {
+              "title": "Our Process",
+              "text": "Channel audit → Keyword research for video → Optimization → Upload strategy & tracking"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "VidIQ",
+                "YouTube Studio",
+                "Canva"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "🎯",
+          "title": "Lead generation",
+          "description": "Full-funnel performance marketing",
+          "accent": "purple",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Multi-channel lead funnels",
+                "Landing page optimization",
+                "CRM & lead tracking integration",
+                "Cost-per-lead optimization"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Ties your website, ads, and follow-up together into one funnel focused on quality leads, not just clicks."
+            },
+            {
+              "title": "Our Process",
+              "text": "Funnel audit/design → Ad + landing page setup → Lead tracking integration → Cost-per-lead optimization"
+            },
+            {
+              "title": "Works Well With",
+              "text": "Google Ads, Meta Ads, and Website Development"
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        }
+      ]
+    },
+    {
+      "title": "Web and Design",
+      "cards": [
+        {
+          "icon": "💻",
+          "title": "Website design and development",
+          "description": "Business, e-commerce, landing pages",
+          "accent": "green",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Business & e-commerce websites",
+                "Landing pages for ad campaigns",
+                "Redesigns & migrations",
+                "Speed & mobile optimization"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "A fast, mobile-friendly, SEO-ready site is the foundation every other service depends on."
+            },
+            {
+              "title": "Our Process",
+              "text": "Discovery & wireframe → Design mockup → Development → Testing & launch"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "WordPress",
+                "Elementor",
+                "Figma"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "🛠️",
+          "title": "Website maintenance",
+          "description": "Updates, backups, technical support",
+          "accent": "green",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Regular updates & security patches",
+                "Backup management",
+                "Uptime & speed monitoring",
+                "Bug fixes & content updates"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Keeps your site secure and running smoothly so a technical issue never costs you a customer."
+            },
+            {
+              "title": "Our Process",
+              "text": "Maintenance plan setup → Ongoing monitoring → Reporting → On-demand support"
+            },
+            {
+              "title": "Best Paired With",
+              "text": "Website Design & Development"
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "🎨",
+          "title": "Branding and graphic design",
+          "description": "Logo, brand kit, print design",
+          "accent": "green",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Logo design",
+                "Brand colors & typography",
+                "Business cards & print materials",
+                "Social media templates"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "A consistent visual identity makes every touchpoint — website, ads, packaging — instantly recognizable."
+            },
+            {
+              "title": "Our Process",
+              "text": "Brand discovery → Concept design → Revisions → Final brand kit delivery"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "Illustrator",
+                "Photoshop",
+                "Canva"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        },
+        {
+          "icon": "📲",
+          "title": "Mobile app development",
+          "description": "Android and iOS apps",
+          "accent": "green",
+          "blocks": [
+            {
+              "title": "What's Included",
+              "items": [
+                "Android & iOS development",
+                "UI/UX design",
+                "App store listing optimization",
+                "Testing & store submission"
+              ]
+            },
+            {
+              "title": "Why It Matters",
+              "text": "Gives you a direct channel to customers through push notifications and repeat engagement."
+            },
+            {
+              "title": "Our Process",
+              "text": "Requirements gathering → Wireframe/UI design → Development → Testing → Store submission"
+            },
+            {
+              "title": "Tools We Use",
+              "chips": [
+                "Flutter",
+                "Figma"
+              ]
+            }
+          ],
+          "cta": "Get a Free Consultation"
+        }
+      ]
+    }
+  ]
+}

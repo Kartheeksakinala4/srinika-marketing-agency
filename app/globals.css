@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens taken from the original Hostinger site styles
+ * (pageData.styles + block/embed CSS). Do not change without comparing
+ * against source-capture/ref screenshots.
+ */
+@theme {
+  --color-page: #f8f9fd; /* page + header background */
+  --color-ink: #0d0b26; /* headings, footer background */
+  --color-primary: #7c3aed; /* primary buttons, footer labels */
+  --color-primary-hover: #9661f0; /* button hover */
+  --color-violet: #7c5cff; /* embed accent (cards, links) */
+  --color-violet-hover: #6a4ce8;
+  --color-eyebrow: #9661f0; /* section eyebrow labels */
+  --color-indigo: #1e105a; /* CTA band, hero gradient start */
+  --color-navy: #2a2464; /* embed headings */
+  --color-muted: #55536f; /* embed body copy */
+  --color-card: #e5e5eb; /* grey cards */
+  --color-line: #e4e1f4; /* soft borders */
+  --color-lavender: #eeedfe; /* icon tiles */
+  --color-hero-label: #c0a3f5; /* hero eyebrow on gradient */
+  --color-contrast: #c8d0ef; /* header contrast */
+
+  --font-heading: var(--font-sora), "Sora", sans-serif;
+  --font-body: var(--font-ibm-plex-sans), "IBM Plex Sans", sans-serif;
+
+  --container-site: 1224px;
+
+  /* Hostinger switches from its mobile to desktop layout at 920px. */
+  --breakpoint-desk: 57.5rem;
+
+  --shadow-card-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-button: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-button-hover: 0 6px 20px rgba(0, 0, 0, 0.18);
+  --shadow-image: 0 12px 32px rgba(0, 0, 0, 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Heading scale from Hostinger styles (desktop / mobile). */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+  h3 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  h4,
+  h5,
+  h6 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  @media (min-width: 920px) {
+    h1 {
+      font-size: 72px;
+    }
+    h2 {
+      font-size: 52px;
+    }
+    h3 {
+      font-size: 34px;
+    }
+    h4,
+    h5,
+    h6 {
+      font-size: 18px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-body-small {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  /* Outlined numerals used in the "Our Process" steps. */
+  .text-outline-violet {
+    color: var(--color-lavender);
+    -webkit-text-stroke: 1.5px var(--color-violet);
+  }
+}
+
+/* Blog article body (HTML migrated from Hostinger posts). */
+.post-body {
+  color: var(--color-ink);
+}
+.post-body > * + * {
+  margin-top: 1.6em;
+}
+.post-body h2 {
+  margin-top: 1.1em;
+}
+.post-body h2.post-title-repeat {
+  /* Repeated article title inside the body: styled as the original H1, kept as H2 for SEO. */
+  margin-top: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.post-body h3 {
+  margin-top: 1.2em;
+}
+.post-body ul,
+.post-body ol {
+  padding-left: 20px;
+}
+.post-body ul {
+  list-style: disc;
+}
+.post-body ol {
+  list-style: decimal;
+}
+.post-body li + li {
+  margin-top: 0.15em;
+}
+.post-body strong {
+  font-weight: 700;
+}
+.post-body li > p {
+  margin: 0;
+}
+@media (min-width: 920px) {
+  .post-body h2.post-title-repeat {
+    font-size: 72px;
+  }
+}
+
+/* Hostinger fades/slides blocks in on scroll; keep a light equivalent. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal-up 0.6s ease both;
+  }
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

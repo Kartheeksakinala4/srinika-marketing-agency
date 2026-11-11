@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Srinika Marketing Agency — website
 
-## Getting Started
+Next.js rebuild of [srinikamarketingagency.com](https://srinikamarketingagency.com), migrated from the Hostinger AI Website Builder. It keeps the original design, content, URLs and SEO.
 
-First, run the development server:
+**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · lucide-react · Web3Forms (contact forms) · Vercel.
+
+## Pages (original URLs preserved)
+
+| URL | Page |
+|---|---|
+| `/` | Home |
+| `/srinika-marketing-agency` | About |
+| `/srinika-digital-marketing-agency-services` | Services |
+| `/digital-marketing-portfolio` | Portfolio & Case Studies |
+| `/digital-marketing-blog` | Blog |
+| `/contact-srinika-marketing-agency` | Contact |
+| `/seo-services` | SEO Services (not in menu) |
+| `/website-development` | Website Development (not in menu) |
+| `/landingpage` | Campaign landing page (`noindex`, not in sitemap) |
+| `/how-to-generate-high-quality-leads-online` | Blog post |
+| `/why-website-speed-matters-for-business-growth` | Blog post |
+| `/google-business-profile-optimization-guide` | Blog post |
+
+Redirects: `/contact-us` → Contact, `/portfolio` → Portfolio, `www.` → bare domain.
+
+## Editing content
+
+| What | Where |
+|---|---|
+| Phone, WhatsApp, email, address, hours, menu | `content/site.ts` (single source of truth) |
+| SEO titles / descriptions / keywords | `content/seo.ts` |
+| Page copy | `content/*.ts` (`home.ts`, `about.ts`, `services.ts`, `portfolio.ts`, `contact.ts`, `service-pages.ts`, `landing.ts`, `blog.ts`) |
+| Services details, portfolio projects, blog post bodies | `content/generated/*.json` (converted from the original site) |
+| Images | `public/images/` |
+| Colours & fonts (design tokens) | `app/globals.css` (`@theme`) |
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then add your Web3Forms key
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build && npm start   # production build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact forms (Web3Forms)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The Contact page form, the blog newsletter form and the `/landingpage` form send submissions through [Web3Forms](https://web3forms.com).
 
-## Learn More
+1. Create a free access key at web3forms.com, using the email address that should receive enquiries.
+2. Add it as `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in Vercel → Settings → Environment Variables. Do this for both Production and Preview.
+3. Redeploy.
 
-To learn more about Next.js, take a look at the following resources:
+Until a key is set, the forms show a friendly message pointing visitors to WhatsApp and phone.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project** and import the repository. The framework is detected automatically, so no build settings are needed.
+3. Add the environment variable above, then deploy and check the `*.vercel.app` preview URL.
+4. **Domain cutover (only when ready):** in Vercel → Settings → Domains, add `srinikamarketingagency.com` as the primary domain. Add `www.srinikamarketingagency.com` set to redirect to it. Vercel then shows the DNS records to set at your domain registrar.
+5. After going live, open Google Search Console and resubmit `https://srinikamarketingagency.com/sitemap.xml`. Then use URL Inspection on the homepage.
