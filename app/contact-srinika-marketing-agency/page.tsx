@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { Quote } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlotImage } from "@/components/ui/SlotImage";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LocationContact } from "@/components/sections/LocationContact";
+import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CONTACT_FAQ, CONTACT_FORM, CONTACT_HERO } from "@/content/contact";
+import { IMAGES } from "@/content/images";
 import { PAGE_SEO } from "@/content/seo";
 import { SITE, whatsappLink } from "@/content/site";
 import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
@@ -15,11 +21,7 @@ export const metadata: Metadata = buildMetadata(PAGE_SEO.contact);
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: CONTACT_FAQ.items.map((f) => ({
-    "@type": "Question",
-    name: f.question,
-    acceptedAnswer: { "@type": "Answer", text: f.answer },
-  })),
+  mainEntity: CONTACT_FAQ.items.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
 };
 
 const contactPageJsonLd = {
@@ -34,73 +36,73 @@ const contactPageJsonLd = {
 export default function ContactPage() {
   return (
     <>
-      {/* Hero — vertical gradient #f8f9fd → #c0a3f5 */}
-      <section id="hero" className="bg-[linear-gradient(180deg,#f8f9fd,#c0a3f5)]">
-        <Container className="pt-[54px] pb-10 desk:min-h-[805px] desk:pt-[50px] desk:pb-[51px]">
-          <div className="text-center desk:px-[84px] desk:text-left">
-            <p className="font-bold text-primary desk:pl-[9px]">{CONTACT_HERO.eyebrow}</p>
-            <h1 className="mt-6 text-ink desk:mt-4">{CONTACT_HERO.title}</h1>
-            <p className="mt-6 desk:mt-[26px] desk:pl-[9px]">{CONTACT_HERO.text}</p>
-          </div>
+      <PageHero
+        breadcrumb="Contact Us"
+        eyebrow={CONTACT_HERO.eyebrow}
+        title={CONTACT_HERO.title}
+        text={CONTACT_HERO.text}
+        image={IMAGES.contactHero}
+        actions={
+          <Button href={whatsappLink()} external>
+            <WhatsAppIcon className="h-5 w-5" /> {CONTACT_HERO.button}
+          </Button>
+        }
+      />
 
-          <ol className="mx-auto mt-4 grid max-w-[1100px] gap-6 px-5 py-[30px] md:grid-cols-3">
+      {/* What you get — offer cards */}
+      <section className="bg-white">
+        <Container className="py-20 desk:py-28">
+          <ol className="grid gap-7 md:grid-cols-3">
             {CONTACT_HERO.offers.map((o) => (
-              <li key={o.number} className="rounded-[14px] border border-line bg-white p-[26px]">
-                <div className="mb-4 flex items-center gap-[10px]">
-                  <span className="font-heading text-[22px] font-bold text-violet">{o.number}</span>
-                  <span className="rounded-md bg-[#f7f6fc] px-[10px] py-1 text-[11.5px] font-semibold tracking-[0.5px] text-[#8a889f] uppercase">{o.tag}</span>
-                </div>
-                <h2 className="mb-[10px] font-heading text-[18px] leading-[1.3] font-semibold text-navy">{o.title}</h2>
-                <p className="text-[15px] leading-[1.7] text-muted">{o.text}</p>
+              <li key={o.number} className="group relative rounded-[10px] border border-line bg-white p-8 shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover">
+                <span aria-hidden className="text-outline-violet absolute top-6 right-6 text-[56px] leading-none font-bold">
+                  {o.number}
+                </span>
+                <span className="inline-block rounded-full bg-lavender px-3 py-1 text-[12px] font-semibold tracking-wide text-base uppercase">{o.tag}</span>
+                <h2 className="mt-6 text-[22px] leading-[1.35] font-bold uppercase">{o.title}</h2>
+                <p className="mt-3">{o.text}</p>
               </li>
             ))}
           </ol>
-
-          <div className="mt-2 text-center desk:mt-[19px]">
-            <Button href={whatsappLink()} external className="w-full max-w-[359px] text-[16px] desk:min-h-[50px]">
-              {CONTACT_HERO.button}
-            </Button>
-          </div>
         </Container>
       </section>
 
-      {/* Form + "Claim your growth strategy" */}
-      <section id="audit" className="bg-page">
-        <Container className="pt-10 pb-10 desk:pt-[34px] desk:pb-[57px]">
-          <div className="grid gap-10 desk:grid-cols-[586px_433px] desk:justify-between desk:pr-[87px]">
-            <LeadForm
-              subject="New enquiry from the Contact page — Srinika Marketing Agency"
-              fields={CONTACT_FORM.fields}
-              submitLabel={CONTACT_FORM.submitLabel}
-              successMessage={CONTACT_FORM.successMessage}
-              className="order-2 desk:order-1"
-              buttonClassName="min-h-[44px] px-5"
-            />
-            <div className="order-1 text-center desk:order-2 desk:pt-11 desk:text-left">
-              <p className="font-bold text-primary">{CONTACT_FORM.eyebrow}</p>
-              <h2 className="mt-4 text-ink desk:mt-[30px]">{CONTACT_FORM.title}</h2>
-              <p className="mt-6 desk:mt-10">{CONTACT_FORM.text}</p>
-            </div>
+      {/* Form — reference-style dark contact section */}
+      <section id="audit" className="relative overflow-hidden bg-navy">
+        <div aria-hidden className="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full border-[50px] border-white/5" />
+        <Container className="relative grid gap-12 py-20 desk:grid-cols-[0.85fr_1.15fr] desk:py-28">
+          <div>
+            <SectionHeading eyebrow={CONTACT_FORM.eyebrow} title={CONTACT_FORM.title} intro={CONTACT_FORM.text} align="left" dark />
+            <figure className="mt-10 rounded-[14px] border border-white/10 bg-white/5 p-6">
+              <Quote aria-hidden className="h-7 w-7 fill-hero-label text-hero-label" />
+              <blockquote className="mt-3 text-[17px] leading-[1.6] font-medium text-white">{CONTACT_FORM.testimonial.quote}</blockquote>
+              <figcaption className="mt-4 text-[14px] text-white/70">{CONTACT_FORM.testimonial.author}</figcaption>
+            </figure>
           </div>
-
-          <figure className="mt-12 text-center desk:mt-[63px]">
-            <blockquote className="font-heading text-[16px] leading-[1.3] font-medium desk:text-[18px]">{CONTACT_FORM.testimonial.quote}</blockquote>
-            <figcaption className="text-body-small mt-6">{CONTACT_FORM.testimonial.author}</figcaption>
-          </figure>
+          <LeadForm
+            theme="dark"
+            subject="New enquiry from the Contact page — Srinika Marketing Agency"
+            fields={CONTACT_FORM.fields}
+            submitLabel={CONTACT_FORM.submitLabel}
+            successMessage={CONTACT_FORM.successMessage}
+            className="rounded-[14px] border border-white/10 bg-white/5 p-6 desk:p-10"
+          />
         </Container>
       </section>
 
       <LocationContact />
 
-      {/* FAQ */}
-      <section className="bg-indigo">
-        <div className="py-4 pb-10 desk:pt-[38px] desk:pb-[76px]">
-          <p className="text-center font-bold text-eyebrow">{CONTACT_FAQ.eyebrow}</p>
-          <h2 className="mt-4 mb-8 px-4 text-center font-heading text-[16px] leading-[1.3] font-medium text-page desk:mt-[13px] desk:mb-[42px] desk:text-[18px]">
-            {CONTACT_FAQ.title}
-          </h2>
-          <FaqAccordion items={CONTACT_FAQ.items} />
-        </div>
+      {/* FAQ — image + accordion */}
+      <section className="bg-lines bg-soft">
+        <Container className="grid items-center gap-12 py-20 desk:grid-cols-[0.9fr_1.1fr] desk:gap-16 desk:py-28">
+          <SlotImage slot={IMAGES.contactFaq} sizes="(min-width: 920px) 480px, 90vw" className="aspect-[4/5] w-full rounded-[24px] shadow-image" />
+          <div>
+            <SectionHeading eyebrow={CONTACT_FAQ.eyebrow} title={CONTACT_FAQ.title} align="left" />
+            <div className="mt-10">
+              <FaqAccordion items={CONTACT_FAQ.items} />
+            </div>
+          </div>
+        </Container>
       </section>
 
       <JsonLd

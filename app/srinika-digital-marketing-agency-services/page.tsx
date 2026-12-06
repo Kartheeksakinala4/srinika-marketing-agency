@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { Compass, Target } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/SectionHeading";
+import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { IconTileGrid } from "@/components/sections/IconTileGrid";
+import { PageHero } from "@/components/sections/PageHero";
 import { ServiceAccordionCard } from "@/components/sections/ServiceAccordion";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { IMAGES } from "@/content/images";
 import { PAGE_SEO } from "@/content/seo";
 import { SERVICES_CTA, SERVICES_HERO, SERVICES_LIST, SERVICES_METRICS } from "@/content/services";
 import { SITE, whatsappLink } from "@/content/site";
@@ -32,71 +35,75 @@ const servicesJsonLd = {
     })),
 };
 
+const STAT_ICONS = [Target, Compass];
+
 export default function ServicesPage() {
   const [stat1, stat2] = SERVICES_HERO.stats;
+  let cardIndex = 0;
   return (
     <>
-      <section id="hero" className="bg-page">
-        <Container className="pt-[80px] pb-10 text-center desk:pt-20 desk:pb-[25px]">
-          <Eyebrow>{SERVICES_HERO.eyebrow}</Eyebrow>
-          <h1 className="mt-3 font-normal text-ink desk:mt-8">{SERVICES_HERO.title}</h1>
-          <p className="mx-auto mt-3 max-w-[824px] desk:mt-[25px]">{SERVICES_HERO.text}</p>
-          <Button href={SERVICES_HERO.button.href} variant="dark" className="mt-3 desk:mt-10 desk:min-h-[53px]">
-            {SERVICES_HERO.button.label}
-          </Button>
+      <PageHero
+        breadcrumb="Services"
+        eyebrow={SERVICES_HERO.eyebrow}
+        title={SERVICES_HERO.title}
+        text={SERVICES_HERO.text}
+        image={IMAGES.servicesHero}
+        badge={{ value: stat2.value, label: "Complete Solutions" }}
+        actions={<Button href={SERVICES_HERO.button.href}>{SERVICES_HERO.button.label}</Button>}
+      />
 
-          {/* Original stats block (copy kept exactly as published). */}
-          <div className="mt-6 grid gap-6 text-center desk:mt-[43px] desk:grid-cols-2 desk:gap-3 desk:px-[84px] desk:text-left">
-            <div>
-              <h2 className="text-ink">
-                {stat1.label}
-                <br />
-                <br />
-                {stat1.value}
-              </h2>
-              <p className="text-body-small mt-4 desk:mt-6">{stat1.text}</p>
-            </div>
-            <div>
-              <h2 className="text-ink">{stat2.value}</h2>
-              <p className="text-body-small mt-4 desk:mt-6">{stat2.text}</p>
-            </div>
+      {/* Original stats block */}
+      <section className="bg-white">
+        <Container className="pt-20 desk:pt-24">
+          <Eyebrow>{stat1.label}</Eyebrow>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {[stat1, stat2].map((s, i) => {
+              const Icon = STAT_ICONS[i];
+              return (
+                <div key={s.value} className="flex items-center gap-6 rounded-[14px] border border-line bg-white p-7 shadow-card">
+                  <span aria-hidden className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-base text-white shadow-button">
+                    <Icon size={34} strokeWidth={1.6} />
+                  </span>
+                  <div>
+                    <p className="text-[48px] leading-none font-bold text-ink">{s.value}</p>
+                    <p className="mt-2">{s.text}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </Container>
       </section>
 
-      <section id="ourservices" className="scroll-mt-28 bg-page">
-        <div className="mx-auto max-w-[1100px] px-5 py-10">
-          <p className="mb-[10px] text-center text-[16px] font-semibold tracking-[0.5px] text-violet">{SERVICES_LIST.eyebrow}</p>
-          <h2 className="mb-4 text-center font-heading text-[30px] leading-[1.3] font-bold text-navy desk:text-[40px]">{SERVICES_LIST.title}</h2>
-          <p className="mx-auto mb-11 max-w-[780px] px-[10px] text-center leading-[1.7] text-muted">{SERVICES_LIST.intro}</p>
+      <section id="ourservices" className="scroll-mt-28 bg-white">
+        <Container className="py-20 desk:py-28">
+          <SectionHeading eyebrow={SERVICES_LIST.eyebrow} title={SERVICES_LIST.title} intro={SERVICES_LIST.intro} />
           {SERVICES_LIST.groups.map((group) => (
-            <div key={group.title} className="mb-11">
-              <h3 className="mb-5 text-center font-heading text-[22px] leading-[1.3] font-semibold text-navy">{group.title}</h3>
-              <div className="grid items-start gap-5 md:grid-cols-2 desk:grid-cols-3">
+            <div key={group.title} className="mt-16">
+              <h3 className="flex items-center gap-4 text-[24px] font-bold uppercase desk:text-[28px]">
+                <span aria-hidden className="h-[3px] w-12 rounded bg-base" />
+                {group.title}
+              </h3>
+              <div className="mt-8 grid items-start gap-7 md:grid-cols-2 desk:grid-cols-3">
                 {group.cards.map((card) => (
-                  <ServiceAccordionCard key={card.title} service={card} />
+                  <ServiceAccordionCard key={card.title} service={card} index={cardIndex++} />
                 ))}
               </div>
             </div>
           ))}
-        </div>
+        </Container>
       </section>
 
-      <section className="bg-page">
-        <div className="mx-auto max-w-[1018px] px-5 pt-[50px] pb-[50px] desk:pb-[74px]">
-          <p className="mb-[10px] text-center text-[16px] font-semibold tracking-[0.5px] text-violet">{SERVICES_METRICS.eyebrow}</p>
-          <h2 className="mx-auto mb-[14px] text-center font-heading text-[28px] leading-[1.3] font-bold text-ink">{SERVICES_METRICS.title}</h2>
-          <p className="mx-auto mb-9 max-w-[620px] text-center leading-[1.75] text-muted">{SERVICES_METRICS.intro}</p>
-          <IconTileGrid items={SERVICES_METRICS.items} />
-        </div>
+      <section className="bg-navy">
+        <Container className="py-20 desk:py-28">
+          <SectionHeading eyebrow={SERVICES_METRICS.eyebrow} title={SERVICES_METRICS.title} intro={SERVICES_METRICS.intro} dark />
+          <div className="mt-12">
+            <IconTileGrid items={SERVICES_METRICS.items} dark />
+          </div>
+        </Container>
       </section>
 
-      <CtaBand
-        title={SERVICES_CTA.title}
-        text={SERVICES_CTA.text}
-        titleClassName="max-w-[799px]"
-        button={{ label: SERVICES_CTA.button, href: whatsappLink(), external: true }}
-      />
+      <CtaBand title={SERVICES_CTA.title} text={SERVICES_CTA.text} button={{ label: SERVICES_CTA.button, href: whatsappLink(), external: true }} />
 
       <JsonLd
         data={[

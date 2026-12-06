@@ -31,8 +31,18 @@ Redirects: `/contact-us` → Contact, `/portfolio` → Portfolio, `www.` → bar
 | SEO titles / descriptions / keywords | `content/seo.ts` |
 | Page copy | `content/*.ts` (`home.ts`, `about.ts`, `services.ts`, `portfolio.ts`, `contact.ts`, `service-pages.ts`, `landing.ts`, `blog.ts`) |
 | Services details, portfolio projects, blog post bodies | `content/generated/*.json` (converted from the original site) |
-| Images | `public/images/` |
+| Images | `public/images/` + **`content/images.ts`** (image slots, see below) |
 | Colours & fonts (design tokens) | `app/globals.css` (`@theme`) |
+
+## Adding images (placeholders)
+
+Every image position in the design is listed in `content/images.ts`. A slot with `src: null` shows a grey placeholder that names the photo it needs and its suggested size.
+
+To add a photo:
+1. Copy the file into `public/images/`, for example `public/images/home-hero.jpg`.
+2. In `content/images.ts`, find the slot and set `src: "/images/home-hero.jpg"`. Also give it an `alt` description.
+
+The photo then appears everywhere that slot is used.
 
 ## Local development
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Sora } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -8,18 +8,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/content/site";
 import { organizationJsonLd } from "@/lib/seo";
 
-// Fonts used by the original site (Hostinger styles: primary = Sora, secondary = IBM Plex Sans).
-const sora = Sora({
+// Typeface of the new design (DM Sans, variable weight).
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sora",
-  display: "swap",
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm-plex-sans",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -32,14 +24,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8f9fd",
+  themeColor: "#4f46e5",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sora.variable} ${ibmPlexSans.variable}`}>
+    <html lang="en" className={dmSans.variable}>
       <body>
         <a
           href="#main"

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { ROUTES } from "@/content/site";
 
 export type ServiceBlock = { title: string; items?: string[]; chips?: string[]; text?: string };
@@ -11,60 +12,51 @@ export type ServiceDetail = {
   cta: string;
 };
 
-const accentCls = {
-  purple: { icon: "bg-lavender text-violet", link: "text-violet", hover: "hover:border-violet hover:shadow-[0_4px_14px_rgba(124,92,255,0.12)]", cta: "bg-violet" },
-  green: { icon: "bg-[#e6f9f0] text-[#2fbf8f]", link: "text-[#2fbf8f]", hover: "hover:border-[#2fbf8f] hover:shadow-[0_4px_14px_rgba(47,191,143,0.12)]", cta: "bg-[#2fbf8f]" },
-};
-
-/** Expandable service card (native <details>), recreated from the original Services embed. */
-export function ServiceAccordionCard({ service }: { service: ServiceDetail }) {
-  const a = accentCls[service.accent];
+/** Expandable service card (native <details>) in the reference card style. */
+export function ServiceAccordionCard({ service, index }: { service: ServiceDetail; index: number }) {
   return (
-    <details className={`group overflow-hidden rounded-xl border border-line bg-card transition-[box-shadow,border-color] duration-150 ${a.hover}`}>
-      <summary className="cursor-pointer list-none p-[22px] [&::-webkit-details-marker]:hidden">
-        <div aria-hidden className={`mb-[14px] flex h-[42px] w-[42px] items-center justify-center rounded-[10px] text-[20px] ${a.icon}`}>
+    <details className="group relative overflow-hidden rounded-[10px] border border-line bg-white shadow-card transition-shadow open:shadow-card-hover">
+      <summary className="relative cursor-pointer list-none p-7 [&::-webkit-details-marker]:hidden">
+        <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-[10px] bg-base text-[26px] shadow-button">
           {service.icon}
-        </div>
-        <h4 className="mb-1.5 font-heading text-[16px] leading-[1.3] font-semibold text-navy">{service.title}</h4>
-        <p className="mb-[14px] text-[13px] leading-[1.5] text-muted">{service.description}</p>
-        <span className={`inline-flex items-center gap-1 text-[13px] font-semibold ${a.link}`}>
-          <span className="group-open:hidden">Learn more ↓</span>
-          <span className="hidden group-open:inline">Show less ↑</span>
+        </span>
+        <h4 className="mt-6 text-[20px] leading-[1.35] font-bold uppercase">{service.title}</h4>
+        <p className="mt-2 text-[15px]">{service.description}</p>
+        <span className="mt-5 inline-flex items-center gap-2 rounded-md bg-soft px-4 py-2 text-[14px] font-medium text-ink transition-colors group-hover:bg-base group-hover:text-white">
+          <span className="group-open:hidden">Learn more</span>
+          <span className="hidden group-open:inline">Show less</span>
+          <ChevronDown aria-hidden size={14} className="transition-transform group-open:rotate-180" />
+        </span>
+        <span aria-hidden className="text-outline-navy absolute top-5 right-6 text-[56px] leading-none font-bold">
+          {String(index + 1).padStart(2, "0")}
         </span>
       </summary>
-      <div className="px-[22px] pb-[22px]">
-        <div className="border-t border-[#cfcfd8] pt-4">
-          {service.blocks.map((b) => (
-            <div key={b.title} className="mb-[14px]">
-              <p className="mb-1.5 font-heading text-[11px] font-bold tracking-[0.5px] text-navy uppercase">{b.title}</p>
-              {b.items && (
-                <ul className="list-disc pl-[17px] text-[12.5px] leading-[1.65] text-[#4a4864]">
-                  {b.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
-                </ul>
-              )}
-              {b.text && <p className="text-[12.5px] leading-[1.65] text-[#4a4864]">{b.text}</p>}
-              {b.chips && (
-                <div className="flex flex-wrap gap-[5px]">
-                  {b.chips.map((c) => (
-                    <span key={c} className="rounded-[10px] bg-white px-[9px] py-[3px] text-[10.5px] font-medium text-muted">
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-          <div className="mt-4">
-            <Link
-              href={ROUTES.contact}
-              className={`block rounded-lg p-[10px] text-center font-heading text-[12.5px] font-semibold text-white ${a.cta} hover:opacity-90`}
-            >
-              {service.cta}
-            </Link>
+      <div className="mx-7 mb-7 border-t border-line pt-5">
+        {service.blocks.map((b) => (
+          <div key={b.title} className="mb-4">
+            <p className="text-[13px] font-bold tracking-wide text-ink uppercase">{b.title}</p>
+            {b.items && (
+              <ul className="mt-1 list-disc pl-5 text-[14px] marker:text-base">
+                {b.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            )}
+            {b.text && <p className="mt-1 text-[14px]">{b.text}</p>}
+            {b.chips && (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {b.chips.map((c) => (
+                  <span key={c} className="rounded-full bg-lavender px-3 py-1 text-[12px] font-medium text-base">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
-        </div>
+        ))}
+        <Link href={ROUTES.contact} className="mt-2 inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-base px-6 text-[15px] font-semibold text-white transition-colors hover:bg-navy">
+          {service.cta}
+        </Link>
       </div>
     </details>
   );

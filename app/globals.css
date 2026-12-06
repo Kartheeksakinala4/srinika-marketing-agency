@@ -1,39 +1,46 @@
 @import "tailwindcss";
 
 /*
- * Design tokens taken from the original Hostinger site styles
- * (pageData.styles + block/embed CSS). Do not change without comparing
- * against source-capture/ref screenshots.
+ * Design system — modelled on the visual style of the reference site the client chose
+ * (DM Sans, indigo accent, navy bands, pale slate sections, uppercase titles, pill buttons).
+ * Token names are kept stable so components read the same; only the values define the look.
  */
 @theme {
-  --color-page: #f8f9fd; /* page + header background */
-  --color-ink: #0d0b26; /* headings, footer background */
-  --color-primary: #7c3aed; /* primary buttons, footer labels */
-  --color-primary-hover: #9661f0; /* button hover */
-  --color-violet: #7c5cff; /* embed accent (cards, links) */
-  --color-violet-hover: #6a4ce8;
-  --color-eyebrow: #9661f0; /* section eyebrow labels */
-  --color-indigo: #1e105a; /* CTA band, hero gradient start */
-  --color-navy: #2a2464; /* embed headings */
-  --color-muted: #55536f; /* embed body copy */
-  --color-card: #e5e5eb; /* grey cards */
-  --color-line: #e4e1f4; /* soft borders */
-  --color-lavender: #eeedfe; /* icon tiles */
-  --color-hero-label: #c0a3f5; /* hero eyebrow on gradient */
-  --color-contrast: #c8d0ef; /* header contrast */
+  --color-base: #4f46e5; /* accent: buttons, eyebrows, icons */
+  --color-base-hover: #4338ca;
+  --color-soft: #f1f5f9; /* pale slate section background */
+  --color-soft-2: #f6f7ff; /* very light indigo tint */
+  --color-gray: #585b6b; /* body text */
 
-  --font-heading: var(--font-sora), "Sora", sans-serif;
-  --font-body: var(--font-ibm-plex-sans), "IBM Plex Sans", sans-serif;
+  /* Legacy names used across components, mapped onto the new palette. */
+  --color-page: #ffffff;
+  --color-ink: #1e293b;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-violet: #4f46e5;
+  --color-violet-hover: #4338ca;
+  --color-eyebrow: #4f46e5;
+  --color-indigo: #1e293b;
+  --color-navy: #1e293b;
+  --color-muted: #585b6b;
+  --color-card: #f1f5f9;
+  --color-line: #e4e7f3;
+  --color-lavender: #eef0ff;
+  --color-hero-label: #c7d2fe;
+  --color-contrast: #c8d0ef;
 
-  --container-site: 1224px;
+  --font-heading: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", sans-serif;
 
-  /* Hostinger switches from its mobile to desktop layout at 920px. */
+  --container-site: 1200px;
   --breakpoint-desk: 57.5rem;
 
-  --shadow-card-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --shadow-button: 0 4px 16px rgba(0, 0, 0, 0.12);
-  --shadow-button-hover: 0 6px 20px rgba(0, 0, 0, 0.18);
-  --shadow-image: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 10px 30px rgba(30, 41, 59, 0.08);
+  --shadow-card-hover: 0 18px 40px rgba(30, 41, 59, 0.14);
+  --shadow-card-xl: 0 10px 30px rgba(30, 41, 59, 0.08);
+  --shadow-button: 0 8px 20px rgba(79, 70, 229, 0.25);
+  --shadow-button-hover: 0 10px 24px rgba(30, 41, 59, 0.25);
+  --shadow-image: 0 20px 40px rgba(30, 41, 59, 0.12);
 }
 
 @layer base {
@@ -42,15 +49,14 @@
   }
 
   body {
-    background: var(--color-page);
-    color: var(--color-ink);
+    background: #ffffff;
+    color: var(--color-gray);
     font-family: var(--font-body);
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 26px;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Heading scale from Hostinger styles (desktop / mobile). */
   h1,
   h2,
   h3,
@@ -58,86 +64,119 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    font-weight: 500;
+    color: var(--color-ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   h1 {
-    font-size: 40px;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 700;
   }
   h2 {
-    font-size: 34px;
-    line-height: 1.15;
+    font-size: 30px;
+    line-height: 1.3;
   }
   h3 {
-    font-size: 26px;
-    line-height: 1.2;
+    font-size: 22px;
+    line-height: 1.35;
   }
   h4,
   h5,
   h6 {
-    font-size: 16px;
-    line-height: 1.3;
+    font-size: 18px;
+    line-height: 1.4;
   }
 
   @media (min-width: 920px) {
     h1 {
-      font-size: 72px;
+      font-size: 56px;
     }
     h2 {
-      font-size: 52px;
+      font-size: 45px;
     }
     h3 {
-      font-size: 34px;
-    }
-    h4,
-    h5,
-    h6 {
-      font-size: 18px;
+      font-size: 24px;
     }
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-base);
     outline-offset: 2px;
   }
 }
 
 @layer utilities {
   .text-body-small {
-    font-size: 13px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.5;
   }
-  /* Outlined numerals used in the "Our Process" steps. */
   .text-outline-violet {
-    color: var(--color-lavender);
-    -webkit-text-stroke: 1.5px var(--color-violet);
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-base);
+  }
+  /* Large outlined marquee text. */
+  .text-outline-navy {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #cbd5e1;
+  }
+  /* Subtle dotted pattern used behind hero/about media. */
+  .bg-dots {
+    background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+  /* Fine topographic-style lines on light sections. */
+  .bg-lines {
+    background-image:
+      repeating-radial-gradient(circle at 0% 0%, transparent 0 38px, rgba(79, 70, 229, 0.05) 38px 39px),
+      repeating-radial-gradient(circle at 100% 100%, transparent 0 38px, rgba(79, 70, 229, 0.05) 38px 39px);
   }
 }
 
-/* Blog article body (HTML migrated from Hostinger posts). */
+/* Infinite horizontal marquee. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Blog article body (HTML migrated from the original posts). */
 .post-body {
-  color: var(--color-ink);
+  color: var(--color-gray);
+  font-size: 17px;
+  line-height: 1.75;
 }
 .post-body > * + * {
-  margin-top: 1.6em;
+  margin-top: 1.25em;
 }
 .post-body h2 {
-  margin-top: 1.1em;
+  margin-top: 1.6em;
+  font-size: 28px;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
 .post-body h2.post-title-repeat {
-  /* Repeated article title inside the body: styled as the original H1, kept as H2 for SEO. */
   margin-top: 0;
-  font-size: 40px;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: 32px;
 }
 .post-body h3 {
-  margin-top: 1.2em;
+  margin-top: 1.4em;
+  font-size: 22px;
 }
 .post-body ul,
 .post-body ol {
-  padding-left: 20px;
+  padding-left: 22px;
 }
 .post-body ul {
   list-style: disc;
@@ -145,34 +184,21 @@
 .post-body ol {
   list-style: decimal;
 }
+.post-body li::marker {
+  color: var(--color-base);
+}
 .post-body li + li {
-  margin-top: 0.15em;
+  margin-top: 0.3em;
 }
 .post-body strong {
+  color: var(--color-ink);
   font-weight: 700;
 }
-.post-body li > p {
-  margin: 0;
-}
 @media (min-width: 920px) {
+  .post-body h2 {
+    font-size: 34px;
+  }
   .post-body h2.post-title-repeat {
-    font-size: 72px;
-  }
-}
-
-/* Hostinger fades/slides blocks in on scroll; keep a light equivalent. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    animation: reveal-up 0.6s ease both;
-  }
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+    font-size: 42px;
   }
 }

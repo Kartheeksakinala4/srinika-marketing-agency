@@ -1,38 +1,34 @@
-import Image from "next/image";
-import { Eyebrow } from "@/components/ui/SectionHeading";
+import { CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlotImage } from "@/components/ui/SlotImage";
 import { FOUNDER } from "@/content/about";
+import { IMAGES } from "@/content/images";
 
-/** "Meet the Founder" block (About page and /landingpage). */
+/** "Meet the Founder" (About page and /landingpage), reference-style split layout. */
 export function FounderSection() {
   return (
-    <section id="founder" className="bg-page">
-      <Container className="pt-4 pb-10 desk:pt-10 desk:pb-[52px]">
-        <Eyebrow className="text-center">{FOUNDER.eyebrow}</Eyebrow>
-        <h2 className="mt-4 text-center text-ink desk:mt-[15px] desk:text-[48px] desk:leading-[1.3]">{FOUNDER.title}</h2>
-
-        <div className="mt-4 grid gap-4 desk:mt-6 desk:grid-cols-[320px_1fr] desk:gap-[51px] desk:pl-20">
-          <Image
-            src={FOUNDER.image}
-            alt={FOUNDER.imageAlt}
-            width={640}
-            height={640}
-            sizes="(min-width: 920px) 320px, 100vw"
-            className="mx-auto aspect-square w-full max-w-[320px] object-cover"
-          />
-          <div className="text-center desk:text-left">
-            <p className="text-[16px] leading-[1.3] font-bold desk:text-[18px]">{FOUNDER.name}</p>
-            <p className="text-[#7c7cff]">{FOUNDER.role}</p>
-            {FOUNDER.bio.map((para, i) => (
-              <p key={i} className={`desk:text-justify ${i === 0 ? "mt-2 mb-2 text-[#0b0b0b]" : ""}`}>
+    <section id="founder" className="bg-white">
+      <Container className="py-20 desk:py-28">
+        <SectionHeading eyebrow={FOUNDER.eyebrow} title={FOUNDER.title} />
+        <div className="mt-14 grid items-center gap-12 desk:grid-cols-[0.9fr_1.1fr] desk:gap-16">
+          <div className="bg-dots relative pr-6 pb-6">
+            <SlotImage slot={IMAGES.founder} sizes="(min-width: 920px) 480px, 90vw" width={700} height={700} className="aspect-square w-full rounded-[10px] shadow-image" />
+            <span aria-hidden className="absolute top-8 right-0 h-[60%] w-3 rounded bg-base" />
+          </div>
+          <div>
+            <h3 className="text-[26px] font-bold uppercase">{FOUNDER.name}</h3>
+            <p className="mt-1 font-medium text-base">{FOUNDER.role}</p>
+            {FOUNDER.bio.map((para) => (
+              <p key={para.slice(0, 20)} className="mt-5">
                 {para}
               </p>
             ))}
-            <p className="mt-5 mb-[10px] font-heading text-[15px] font-semibold text-navy">{FOUNDER.specializationsTitle}</p>
-            <ul className="flex flex-wrap justify-center gap-2 desk:justify-start">
+            <h4 className="mt-8 text-[18px] font-bold uppercase">{FOUNDER.specializationsTitle}</h4>
+            <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {FOUNDER.specializations.map((s) => (
-                <li key={s} className="rounded-[18px] bg-lavender px-[10px] py-[5px] text-[12px] font-medium whitespace-nowrap text-[#534ab7]">
-                  {s}
+                <li key={s} className="flex items-center gap-3 text-[15px] text-ink">
+                  <CheckCircle2 aria-hidden size={18} className="shrink-0 text-base" /> {s}
                 </li>
               ))}
             </ul>

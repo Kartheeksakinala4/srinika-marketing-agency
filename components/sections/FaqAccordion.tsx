@@ -1,23 +1,20 @@
+import { ChevronRight } from "lucide-react";
+
 export type Faq = { question: string; answer: string };
 
-/** FAQ list using native <details> (first item open, as on the original Contact page). */
+/** FAQ list (reference style): grey rounded bars, uppercase questions, navy round chevron. Native <details>. */
 export function FaqAccordion({ items }: { items: Faq[] }) {
   return (
-    <div className="mx-auto max-w-[720px] px-5">
+    <div className="space-y-3">
       {items.map((faq, i) => (
-        <details
-          key={faq.question}
-          open={i === 0}
-          className="group mb-[10px] rounded-[10px] border border-line bg-[#f7f6fc] px-5 py-4 open:border-violet open:bg-white"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-[15px] font-semibold text-navy [&::-webkit-details-marker]:hidden">
+        <details key={faq.question} open={i === 0} className="group rounded-[10px] bg-soft px-5 py-5 transition-colors open:bg-white open:shadow-card desk:px-6">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-ink uppercase [&::-webkit-details-marker]:hidden desk:text-[17px]">
             {faq.question}
-            <span aria-hidden className="shrink-0 text-[20px] font-normal text-violet">
-              <span className="group-open:hidden">+</span>
-              <span className="hidden group-open:inline">−</span>
+            <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-white transition-transform group-open:rotate-90 group-open:bg-base">
+              <ChevronRight size={16} />
             </span>
           </summary>
-          <p className="mt-3 text-[14px] leading-[1.7] text-muted">{faq.answer}</p>
+          <p className="mt-4 text-[15px]">{faq.answer}</p>
         </details>
       ))}
     </div>

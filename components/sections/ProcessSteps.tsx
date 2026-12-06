@@ -1,24 +1,42 @@
+import { BarChart3, Lightbulb, Rocket, Target, type LucideIcon } from "lucide-react";
+
 export type ProcessStep = { number: string; title: string; description: string };
 
-/** Numbered process steps with outlined numerals and connector lines (original "Our Process" embed). */
+const ICONS: LucideIcon[] = [Lightbulb, Rocket, BarChart3, Target];
+
+/**
+ * Process steps in the reference's zig-zag layout: indigo icon circle + bordered text box,
+ * alternating top/bottom, inside a dashed panel.
+ */
 export function ProcessSteps({ steps }: { steps: ProcessStep[] }) {
   return (
-    <ol className="mx-auto grid max-w-[978px] gap-7 px-5 pt-10 desk:px-0 pb-6 md:grid-cols-3 desk:pt-[50px] desk:pb-[50px]">
-      {steps.map((step, i) => (
-        <li key={step.number} className="relative px-1.5">
-          <p aria-hidden className="text-outline-violet mb-[14px] font-heading text-[42px] leading-none font-bold">
-            {step.number}
-          </p>
-          {i < steps.length - 1 && (
-            <span aria-hidden className="absolute top-5 -right-[14px] hidden h-0.5 w-7 bg-line md:block" />
-          )}
-          <h3 className="mb-[10px] font-heading text-[18px] leading-[1.3] font-semibold text-navy">
-            <span className="sr-only">Step {step.number}: </span>
-            {step.title}
-          </h3>
-          <p className="text-[15px] leading-[1.65] text-muted">{step.description}</p>
-        </li>
-      ))}
-    </ol>
+    <div className="rounded-[14px] border border-dashed border-base/40 bg-soft p-6 desk:p-12">
+      <ol className={`grid gap-10 md:grid-cols-3 ${steps.length >= 4 ? "desk:grid-cols-4" : ""}`}>
+        {steps.map((step, i) => {
+          const Icon = ICONS[i % ICONS.length];
+          const flip = i % 2 === 1;
+          const circle = (
+            <div className="relative mx-auto flex h-[116px] w-[116px] items-center justify-center rounded-full bg-white shadow-card">
+              <span className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-base text-white">
+                <Icon aria-hidden size={36} strokeWidth={1.6} />
+              </span>
+            </div>
+          );
+          const box = (
+            <div className="relative rounded-[10px] border border-base/40 bg-white px-6 pt-7 pb-6 text-center">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded border border-base/40 bg-white px-2 text-[12px] font-bold text-base">{step.number}</span>
+              <h3 className="text-[18px] leading-[1.35] font-bold uppercase desk:text-[19px]">{step.title}</h3>
+              <p className="mt-3 text-[15px]">{step.description}</p>
+            </div>
+          );
+          return (
+            <li key={step.number} className={`flex flex-col gap-6 ${flip ? "md:flex-col-reverse md:justify-end" : ""}`}>
+              {circle}
+              {box}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

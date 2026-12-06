@@ -82,14 +82,14 @@ export function LeadForm({ fields, submitLabel, successMessage, subject, theme =
   }
 
   const dark = theme === "dark";
-  const labelCls = `mb-2 block text-[14px] font-medium ${dark ? "text-page" : "text-ink"}`;
-  const inputCls = `w-full rounded-md border px-4 py-3 text-[14px] outline-none transition-colors placeholder:text-[#8a889f] focus:border-primary ${
-    dark ? "border-transparent bg-[#e5e5eb] text-ink" : "border-[#d5d4dd] bg-[#e5e5eb] text-ink"
+  const labelCls = `mb-2 block text-[14px] font-semibold uppercase tracking-wide ${dark ? "text-white" : "text-ink"}`;
+  const inputCls = `w-full rounded-[10px] border px-5 py-[14px] text-[15px] outline-none transition-colors placeholder:text-[#94a3b8] focus:border-base focus:ring-2 focus:ring-base/20 ${
+    dark ? "border-white/10 bg-white text-ink" : "border-line bg-white text-ink"
   }`;
 
   if (status === "success") {
     return (
-      <div role="status" className={`rounded-xl p-6 whitespace-pre-line ${dark ? "bg-white/10 text-page" : "bg-white text-ink"} ${className}`}>
+      <div role="status" className={`rounded-[10px] border p-6 whitespace-pre-line ${dark ? "border-white/20 bg-white/10 text-white" : "border-line bg-soft text-ink"} ${className}`}>
         {successMessage}
       </div>
     );
@@ -137,7 +137,7 @@ export function LeadForm({ fields, submitLabel, successMessage, subject, theme =
       <button
         type="submit"
         disabled={status === "sending"}
-        className={`mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-[14px] font-medium text-white shadow-button transition-all hover:bg-primary-hover hover:shadow-button-hover disabled:opacity-70 ${buttonClassName}`}
+        className={`mt-7 inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-base px-9 text-[16px] font-semibold text-white shadow-button transition-all hover:bg-navy disabled:opacity-70 ${dark ? "hover:bg-white hover:text-navy" : ""} ${buttonClassName}`}
       >
         {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
         {status === "sending" ? "Sending..." : submitLabel}
