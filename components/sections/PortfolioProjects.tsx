@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Plus } from "lucide-react";
 import projectsData from "@/content/generated/portfolio-projects.json";
 
 type Block = { title: string; text?: string; items?: string[] };
@@ -16,50 +17,56 @@ export type PortfolioProject = {
 
 export const PORTFOLIO_PROJECTS = projectsData as PortfolioProject[];
 
-/** "Websites & Campaigns We've Built" — expandable project cards (native <details>). */
+/** "Websites & Campaigns We've Built" — project cards (reference style) with expandable details. */
 export function PortfolioProjects() {
   return (
-    <div className="mx-auto grid max-w-[500px] items-start gap-6 px-5 py-[50px] min-[901px]:max-w-[1140px] min-[901px]:grid-cols-3">
+    <div className="grid items-start gap-7 md:grid-cols-2 desk:grid-cols-3">
       {PORTFOLIO_PROJECTS.map((p) => (
-        <details key={p.number} className="group overflow-hidden rounded-2xl bg-card shadow-[0_4px_20px_rgba(42,36,100,0.08)]">
+        <details key={p.number} className="group overflow-hidden rounded-[14px] bg-white shadow-card transition-shadow hover:shadow-card-hover">
           <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <div className="aspect-video overflow-hidden bg-[#f7f6fc]">
-              <Image src={p.image} alt={p.imageAlt} width={1600} height={760} sizes="(min-width: 901px) 360px, 100vw" className="h-full w-full object-cover" />
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <Image
+                src={p.image}
+                alt={p.imageAlt}
+                width={1600}
+                height={760}
+                sizes="(min-width: 920px) 380px, 100vw"
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute top-4 left-4 rounded-md bg-base px-3 py-1 text-[13px] font-bold text-white">{p.number}</span>
             </div>
-            <div className="flex items-center gap-3 px-[22px] pt-[22px]">
-              <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white font-heading text-[13.5px] font-bold text-violet">
-                {p.number}
+            <div className="flex items-center justify-between gap-4 p-6">
+              <h3 className="text-[18px] leading-[1.35] font-bold uppercase">{p.title}</h3>
+              <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-white transition-transform group-open:rotate-45 group-open:bg-base">
+                <Plus size={18} />
               </span>
-              <h3 className="font-heading text-[15px] leading-[1.35] font-bold text-navy">{p.title}</h3>
             </div>
-            <div className="px-[22px] pt-[14px] pb-[22px] text-center">
-              <span className="inline-block rounded-[20px] bg-white px-[18px] py-[7px] font-heading text-[12px] font-semibold text-violet">
-                <span className="group-open:hidden">Read More</span>
-                <span className="hidden group-open:inline">Show Less</span>
-              </span>
-            </div>
+            <span className="sr-only">
+              <span className="group-open:hidden">Read More</span>
+              <span className="hidden group-open:inline">Show Less</span>
+            </span>
           </summary>
-          <div className="mx-[22px] mb-[22px] border-t border-[#cfcfd8] pt-[18px]">
-            <p className="mb-3 text-[12.5px] leading-[1.9] text-muted">
-              <strong className="text-navy">Client:</strong> {p.client}
+          <div className="mx-6 mb-6 border-t border-line pt-5">
+            <p className="text-[14px] leading-[1.9]">
+              <strong className="text-ink">Client:</strong> {p.client}
               <br />
-              <strong className="text-navy">Location:</strong> {p.location}
+              <strong className="text-ink">Location:</strong> {p.location}
               <br />
-              <strong className="text-navy">Duration:</strong> {p.duration}
+              <strong className="text-ink">Duration:</strong> {p.duration}
             </p>
-            <div className="mb-4 flex flex-wrap gap-[5px]">
+            <div className="mt-4 flex flex-wrap gap-2">
               {p.tags.map((t) => (
-                <span key={t} className="rounded-[11px] bg-white px-[9px] py-[3px] text-[10.5px] font-medium text-[#534ab7]">
+                <span key={t} className="rounded-full bg-lavender px-3 py-1 text-[12px] font-medium text-base">
                   {t}
                 </span>
               ))}
             </div>
             {p.blocks.map((b) => (
-              <div key={b.title} className="mb-3">
-                <p className="mb-[5px] font-heading text-[11px] font-semibold tracking-[0.4px] text-navy uppercase">{b.title}</p>
-                {b.text && <p className="text-[12.5px] leading-[1.6] text-muted">{b.text}</p>}
+              <div key={b.title} className="mt-4">
+                <p className="text-[13px] font-bold tracking-wide text-ink uppercase">{b.title}</p>
+                {b.text && <p className="mt-1 text-[14px]">{b.text}</p>}
                 {b.items && (
-                  <ul className="list-disc pl-[15px] text-[12.5px] leading-[1.65] text-muted">
+                  <ul className="mt-1 list-disc pl-5 text-[14px] marker:text-base">
                     {b.items.map((i) => (
                       <li key={i}>{i}</li>
                     ))}
@@ -74,12 +81,5 @@ export function PortfolioProjects() {
   );
 }
 
-/** Heading used above the projects on the Portfolio page and /landingpage. */
-export function PortfolioProjectsHeading() {
-  return (
-    <div className="text-center">
-      <p className="mb-[10px] font-bold tracking-[0.5px] text-violet">Portfolio</p>
-      <h2 className="text-navy">Websites &amp; Campaigns We&apos;ve Built</h2>
-    </div>
-  );
-}
+/** Heading above the projects (Portfolio page and /landingpage). */
+export const PORTFOLIO_PROJECTS_HEADING = { eyebrow: "Portfolio", title: "Websites & Campaigns We've Built" };

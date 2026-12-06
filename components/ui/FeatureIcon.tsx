@@ -7,10 +7,10 @@ export type FeatureIconName = keyof typeof ICONS;
 
 export function FeatureIcon({ name, tone = "light" }: { name: string; tone?: "light" | "medium" }) {
   const Icon = ICONS[name] ?? Target;
-  const cls = tone === "light" ? "bg-[#e1d6fa] text-[#50259a]" : "bg-[#d2c6eb] text-[#3e1d76]";
+  const cls = tone === "light" ? "bg-base text-white shadow-button" : "bg-navy text-white";
   return (
-    <span aria-hidden className={`flex h-12 w-12 items-center justify-center rounded-xl ${cls}`}>
-      <Icon size={24} strokeWidth={2} />
+    <span aria-hidden className={`flex h-16 w-16 items-center justify-center rounded-[10px] ${cls}`}>
+      <Icon size={28} strokeWidth={1.8} />
     </span>
   );
 }

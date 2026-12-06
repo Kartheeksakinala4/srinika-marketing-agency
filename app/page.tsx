@@ -1,137 +1,144 @@
-import Image from "next/image";
 import type { Metadata } from "next";
+import { ArrowRight, Headset, Smile, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlotImage } from "@/components/ui/SlotImage";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { CaseStudyCards } from "@/components/sections/CaseStudyCards";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Marquee } from "@/components/sections/Marquee";
+import { PageHero } from "@/components/sections/PageHero";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ServiceCards } from "@/components/sections/ServiceCards";
 import { TestimonialCards } from "@/components/sections/TestimonialCards";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  HOME_CASE_STUDIES,
-  HOME_CTA,
-  HOME_HERO,
-  HOME_PROCESS,
-  HOME_RESULTS,
-  HOME_SERVICES,
-  HOME_TESTIMONIALS,
-} from "@/content/home";
+import { HOME_CASE_STUDIES, HOME_CTA, HOME_HERO, HOME_PROCESS, HOME_RESULTS, HOME_SERVICES, HOME_TESTIMONIALS } from "@/content/home";
+import { IMAGES } from "@/content/images";
 import { PAGE_SEO } from "@/content/seo";
-import { telLink, whatsappLink } from "@/content/site";
+import { ROUTES, telLink, whatsappLink } from "@/content/site";
 import { buildMetadata, webPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.home);
 
-// Mobile order of the stats on the original site: 250+, 24/7, 95%.
-const mobileOrder = ["order-1", "order-3 desk:order-2", "order-2 desk:order-3"];
+const STAT_ICONS = [TrendingUp, Smile, Headset];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero — 135° gradient #1e105a → #7c3aed */}
-      <section id="hero" className="bg-[linear-gradient(135deg,#1e105a,#7c3aed)]">
-        <Container className="flex min-h-[631px] flex-col items-center py-[76px] text-center desk:min-h-[588px] desk:pt-[84px] desk:pb-[82px]">
-          <p className="text-hero-label">{HOME_HERO.eyebrow}</p>
-          <h1 className="mt-3 text-page desk:mt-10 desk:text-[62px] desk:leading-[1.3]">{HOME_HERO.title}</h1>
-          <p className="mt-3 max-w-[878px] text-page desk:mt-[42px]">{HOME_HERO.text}</p>
-          <Button href={telLink} className="mt-3 desk:mt-[43px]">
-            {HOME_HERO.button}
-          </Button>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow={HOME_HERO.eyebrow}
+        title={
+          <>
+            Grow Your Business with Digital Marketing <span className="text-base">That Delivers Results</span>
+          </>
+        }
+        text={HOME_HERO.text}
+        image={IMAGES.homeHero}
+        badge={{ value: HOME_RESULTS.stats[0].value, label: "Businesses Helped" }}
+        actions={
+          <>
+            <Button href={telLink}>{HOME_HERO.button}</Button>
+            <Button href={whatsappLink()} external variant="dark">
+              <WhatsAppIcon className="h-5 w-5" /> Live Chat
+            </Button>
+          </>
+        }
+      />
 
-      {/* Results that matter */}
-      <section id="proof" className="bg-page">
-        <Container className="pt-[52px] pb-6 desk:pt-[54px] desk:pb-[60px]">
-          <Eyebrow className="text-center">{HOME_RESULTS.eyebrow}</Eyebrow>
-          <h2 className="mt-3 text-center text-ink desk:mt-11 desk:pl-[84px] desk:text-left">{HOME_RESULTS.title}</h2>
+      {/* About / results */}
+      <section id="about" className="bg-white">
+        <Container className="grid items-center gap-14 py-20 desk:grid-cols-2 desk:gap-16 desk:py-28">
+          <div className="bg-dots relative pb-24 pl-2 desk:pb-28">
+            <div className="relative mr-10 desk:mr-16">
+              <SlotImage slot={IMAGES.homeAboutMain} sizes="(min-width: 920px) 480px, 90vw" className="aspect-square w-full rounded-[10px] shadow-image" />
+              <span aria-hidden className="absolute top-0 -right-5 h-[70%] w-3 rounded bg-base" />
+            </div>
+            <div className="absolute right-0 bottom-0 w-[52%] rounded-[10px] border-[8px] border-white shadow-image">
+              <SlotImage slot={IMAGES.homeAboutSecondary} sizes="260px" className="aspect-square w-full rounded-[4px]" />
+            </div>
+            <div className="absolute bottom-6 left-0 flex items-center gap-3 rounded-full border-2 border-base bg-white px-5 py-3 shadow-card">
+              <Headset aria-hidden className="h-8 w-8 text-base" strokeWidth={1.6} />
+              <div>
+                <p className="text-[26px] leading-none font-bold text-ink">{HOME_RESULTS.stats[2].value}</p>
+                <p className="text-[11px] font-semibold tracking-wide uppercase">{HOME_RESULTS.stats[2].label}</p>
+              </div>
+            </div>
+          </div>
 
-          <div className="mt-3 grid gap-6 desk:mt-10 desk:grid-cols-2 desk:items-start">
-            <div className="text-center desk:pl-20 desk:text-left">
-              <p className="desk:pl-[9px]">{HOME_RESULTS.text}</p>
-              <dl className="mt-6 flex flex-col gap-6 desk:mt-[68px] desk:gap-[50px]">
-                {HOME_RESULTS.stats.map((stat, i) => (
-                  <div key={stat.value} className={`flex flex-col-reverse ${mobileOrder[i]}`}>
-                    <dt className="text-body-small mt-3 text-indigo desk:mt-6">{stat.label}</dt>
-                    <dd className={`font-heading text-[34px] leading-[1.15] font-medium desk:text-[52px] ${i === 0 ? "text-ink" : "text-indigo"}`}>
-                      {stat.value}
-                    </dd>
+          <div>
+            <SectionHeading eyebrow={HOME_RESULTS.eyebrow} title={HOME_RESULTS.title} align="left" />
+            <p className="mt-6">{HOME_RESULTS.text}</p>
+            <dl className="mt-8 divide-y divide-line">
+              {HOME_RESULTS.stats.map((s, i) => {
+                const Icon = STAT_ICONS[i];
+                return (
+                  <div key={s.value} className="flex items-center gap-5 py-5">
+                    <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-lavender text-base">
+                      <Icon size={26} strokeWidth={1.7} />
+                    </span>
+                    <div className="flex flex-col-reverse">
+                      <dt className="text-[15px]">{s.label}</dt>
+                      <dd className="text-[28px] leading-tight font-bold text-ink">{s.value}</dd>
+                    </div>
                   </div>
-                ))}
-              </dl>
-            </div>
-
-            <div className="group mx-auto mb-6 w-full max-w-[612px] overflow-hidden rounded-lg shadow-image desk:mb-0 desk:h-[600px]">
-              <Image
-                src={HOME_RESULTS.image.src}
-                alt={HOME_RESULTS.image.alt}
-                width={1536}
-                height={1024}
-                sizes="(min-width: 920px) 612px, 100vw"
-                className="h-[437px] w-full object-cover transition-transform duration-500 group-hover:scale-105 desk:h-full"
-              />
-            </div>
+                );
+              })}
+            </dl>
+            <Button href={ROUTES.contact} className="mt-8">
+              Get In Touch <ArrowRight aria-hidden size={18} />
+            </Button>
           </div>
         </Container>
       </section>
 
-      {/* Services preview */}
-      <section id="services" className="bg-page">
-        <Container className="pt-[52px] desk:pt-[88px]">
-          <SectionHeading
-            eyebrow={HOME_SERVICES.eyebrow}
-            title={HOME_SERVICES.title}
-            titleClassName="mx-auto max-w-[1092px] desk:mt-[22px]"
-          />
-          <ServiceCards cards={HOME_SERVICES.cards} viewMore={HOME_SERVICES.viewMore} />
-        </Container>
-      </section>
+      <Marquee words={["Digital Marketing", "SEO", "Google Ads", "Meta Ads", "Website Development"]} />
 
-      {/* Process */}
-      <section id="process" className="bg-page">
-        <Container className="pt-[52px] desk:pt-14">
-          <SectionHeading eyebrow={HOME_PROCESS.eyebrow} title={HOME_PROCESS.title} />
-          <ProcessSteps steps={HOME_PROCESS.steps} />
+      {/* Services */}
+      <section id="services" className="bg-lines relative bg-soft">
+        <Container className="py-20 desk:py-28">
+          <SectionHeading eyebrow={HOME_SERVICES.eyebrow} title={HOME_SERVICES.title} />
+          <div className="mt-14">
+            <ServiceCards cards={HOME_SERVICES.cards} images={[IMAGES.homeService1, IMAGES.homeService2, IMAGES.homeService3]} viewMore={HOME_SERVICES.viewMore} />
+          </div>
         </Container>
       </section>
 
       {/* Case studies */}
-      <section id="case-studies" className="bg-page">
-        <Container className="pt-6 pb-4 desk:pt-[70px] desk:pb-0">
-          <SectionHeading
-            eyebrow={HOME_CASE_STUDIES.eyebrow}
-            title={HOME_CASE_STUDIES.title}
-            intro={HOME_CASE_STUDIES.intro}
-            titleClassName="desk:mt-6"
-            introClassName="text-ink desk:mt-9"
-          />
-          <CaseStudyCards items={HOME_CASE_STUDIES.items} />
+      <section id="case-studies" className="bg-white">
+        <Container className="py-20 desk:py-28">
+          <div className="flex flex-col gap-6 desk:flex-row desk:items-end desk:justify-between">
+            <SectionHeading eyebrow={HOME_CASE_STUDIES.eyebrow} title={HOME_CASE_STUDIES.title} intro={HOME_CASE_STUDIES.intro} align="left" className="max-w-[760px]" />
+            <Button href={ROUTES.portfolio} className="shrink-0">
+              View Portfolio
+            </Button>
+          </div>
+          <div className="mt-12">
+            <CaseStudyCards items={HOME_CASE_STUDIES.items} images={[IMAGES.homeCase1, IMAGES.homeCase2]} />
+          </div>
+        </Container>
+      </section>
+
+      {/* Process */}
+      <section id="process" className="bg-white">
+        <Container className="pb-20 desk:pb-28">
+          <SectionHeading eyebrow={HOME_PROCESS.eyebrow} title={HOME_PROCESS.title} className="mb-12" />
+          <ProcessSteps steps={HOME_PROCESS.steps} />
         </Container>
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="bg-page">
-        <Container className="pt-6 pb-10 desk:pt-[52px] desk:pb-[77px]">
-          <SectionHeading
-            eyebrow={HOME_TESTIMONIALS.eyebrow}
-            title={HOME_TESTIMONIALS.title}
-            intro={HOME_TESTIMONIALS.intro}
-            titleClassName="desk:-mt-1"
-            introClassName="mx-auto max-w-[1018px] desk:mt-4"
-          />
-          <div className="mt-6 desk:mt-11">
+      <section id="testimonials" className="relative bg-white">
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-soft" />
+        <Container className="relative pb-20 desk:pb-28">
+          <SectionHeading eyebrow={HOME_TESTIMONIALS.eyebrow} title={HOME_TESTIMONIALS.title} intro={HOME_TESTIMONIALS.intro} />
+          <div className="mt-12">
             <TestimonialCards items={HOME_TESTIMONIALS.items} />
           </div>
         </Container>
       </section>
 
-      <CtaBand
-        title={HOME_CTA.title}
-        text={HOME_CTA.text}
-        button={{ label: HOME_CTA.button, href: whatsappLink(HOME_CTA.whatsappMessage), external: true }}
-      />
+      <CtaBand title={HOME_CTA.title} text={HOME_CTA.text} button={{ label: HOME_CTA.button, href: whatsappLink(HOME_CTA.whatsappMessage), external: true }} />
 
       <JsonLd data={webPageJsonLd(PAGE_SEO.home)} />
     </>

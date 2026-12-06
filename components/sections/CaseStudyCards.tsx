@@ -1,22 +1,25 @@
+import { SlotImage } from "@/components/ui/SlotImage";
+import type { ImageSlot } from "@/content/images";
+
 export type CaseStudy = { stat: string; statLabel: string; industry: string; title: string; story: string };
 
-/** Case study cards with gradient stat column (original "Case Studies (Version 3)" embed). */
-export function CaseStudyCards({ items }: { items: CaseStudy[] }) {
+/** Project cards (reference "successful project" style): tall image, stat badge, content panel. */
+export function CaseStudyCards({ items, images }: { items: CaseStudy[]; images?: ImageSlot[] }) {
   return (
-    <div className="mx-auto grid max-w-[500px] gap-[22px] px-5 py-[30px] min-[801px]:px-0 min-[801px]:max-w-[1060px] min-[801px]:grid-cols-2">
-      {items.map((item) => (
-        <article
-          key={item.title}
-          className="grid overflow-hidden rounded-[14px] border border-line bg-white transition-[box-shadow,transform] duration-150 hover:-translate-y-[3px] hover:shadow-[0_12px_26px_rgba(42,36,100,0.12)] min-[481px]:grid-cols-[130px_1fr]"
-        >
-          <div className="flex flex-col items-center justify-center bg-[linear-gradient(160deg,#2a2464_0%,#7c5cff_100%)] px-[14px] py-5 text-center text-white">
-            <div className="font-heading text-[26px] leading-[1.1] font-bold">{item.stat}</div>
-            <div className="mt-1.5 text-[11px] leading-[1.4] text-line">{item.statLabel}</div>
+    <div className="grid gap-7 md:grid-cols-2">
+      {items.map((item, i) => (
+        <article key={item.title} className="group overflow-hidden rounded-[14px] bg-white shadow-card transition-shadow hover:shadow-card-hover">
+          <div className="relative">
+            {images?.[i] && <SlotImage slot={images[i]} sizes="(min-width: 768px) 580px, 100vw" className="aspect-[4/3] w-full" />}
+            <div className="absolute bottom-4 left-4 rounded-xl bg-base px-5 py-3 text-white shadow-button">
+              <p className="text-[30px] leading-none font-bold">{item.stat}</p>
+              <p className="mt-1 text-[12px] tracking-wide uppercase">{item.statLabel}</p>
+            </div>
           </div>
-          <div className="px-6 py-[22px]">
-            <p className="mb-2 text-[11px] font-bold tracking-[0.5px] text-violet uppercase">{item.industry}</p>
-            <h3 className="mb-[10px] font-heading text-[16.5px] leading-[1.4] font-semibold text-navy">{item.title}</h3>
-            <p className="text-[13px] leading-[1.7] text-muted">{item.story}</p>
+          <div className="p-6 desk:p-8">
+            <p className="text-[13px] font-bold tracking-[0.06em] text-base uppercase">{item.industry}</p>
+            <h3 className="mt-2 text-[20px] leading-[1.35] font-bold uppercase">{item.title}</h3>
+            <p className="mt-3 text-[15px]">{item.story}</p>
           </div>
         </article>
       ))}

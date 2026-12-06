@@ -4,19 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { MAIN_NAV, SITE } from "@/content/site";
+import { Clock, Mail, Menu, Phone, X } from "lucide-react";
+import { MAIN_NAV, ROUTES, SITE, mailLink, telLink } from "@/content/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 /**
- * Sticky header recreated from the Hostinger "desktop-1 / mobile-1" navigation block:
- * 135px tall on desktop (75px logo, 30px padding), 93px on mobile (45px logo),
- * #f8f9fd background, 14px IBM Plex Sans links with 40px spacing, active link underlined.
+ * Top contact bar + sticky white header (reference style): logo left, uppercase nav,
+ * indigo pill CTA on the right, full-screen menu on mobile.
  */
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Close the mobile menu on navigation and lock scrolling while it is open.
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -24,79 +24,123 @@ export function Header() {
       document.body.style.overflow = "";
     };
   }, [open]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 bg-page">
-      <div className="mx-auto flex h-[93px] max-w-[1240px] items-center justify-between px-4 desk:h-[135px]">
-        <Link href="/" aria-label={`${SITE.name} — Home`} className="shrink-0">
-          <Image
-            src={SITE.logo}
-            alt={`${SITE.name} logo`}
-            width={75}
-            height={75}
-            priority
-            className="h-[45px] w-[45px] desk:h-[75px] desk:w-[75px]"
-          />
-        </Link>
+    <>
+      {/* Top contact bar */}
+      <div className="hidden bg-base text-white md:block">
+        <div className="mx-auto flex h-10 max-w-[1232px] items-center justify-between px-4 text-[13px]">
+          <span className="flex items-center gap-2">
+            <Clock aria-hidden size={14} /> {SITE.hours.display}
+          </span>
+          <div className="flex items-center gap-6">
+            <a href={mailLink} className="flex items-center gap-2 hover:underline">
+              <Mail aria-hidden size={14} /> {SITE.email}
+            </a>
+            <a href={telLink} className="flex items-center gap-2 font-semibold tracking-wide hover:underline">
+              <Phone aria-hidden size={14} /> CALL US: {SITE.phone.display}
+            </a>
+          </div>
+        </div>
+      </div>
 
-        <nav aria-label="Main" className="hidden desk:block">
-          <ul className="flex items-center gap-10">
-            {MAIN_NAV.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`font-body text-[14px] leading-[1.4] text-black underline-offset-[6px] hover:underline ${
-                    isActive(item.href) ? "underline decoration-1" : ""
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <header className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? "shadow-[0_6px_24px_rgba(30,41,59,0.08)]" : ""}`}>
+        <div className="mx-auto flex h-[76px] max-w-[1232px] items-center justify-between px-4 desk:h-[100px]">
+          <Link href="/" aria-label={`${SITE.name} — Home`} className="flex shrink-0 items-center gap-3">
+            <Image src={SITE.logo} alt={`${SITE.name} logo`} width={64} height={64} priority className="h-12 w-12 desk:h-16 desk:w-16" />
+            <span className="hidden font-heading text-[17px] leading-tight font-bold text-ink sm:block">
+              Srinika
+              <br />
+              <span className="text-[13px] font-medium text-gray">Marketing Agency</span>
+            </span>
+          </Link>
 
-        <button
-          type="button"
-          className="-mr-2 p-2 text-black desk:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
+          <nav aria-label="Main" className="hidden desk:block">
+            <ul className="flex items-center gap-7 xl:gap-9">
+              {MAIN_NAV.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative py-2 text-[14px] font-medium tracking-[0.02em] uppercase transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-base after:transition-all ${
+                        active ? "text-base after:w-full" : "text-ink after:w-0 hover:text-base hover:after:w-full"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href={ROUTES.contact}
+              className="hidden h-[52px] items-center rounded-full bg-base px-7 text-[16px] font-semibold text-white shadow-button transition-colors hover:bg-navy sm:inline-flex"
+            >
+              Get A Quote
+            </Link>
+            <button
+              type="button"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-soft text-ink desk:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        <div
+          id="mobile-menu"
+          hidden={!open}
+          className="fixed inset-x-0 top-[76px] bottom-0 z-40 overflow-y-auto bg-navy px-6 pt-6 pb-10 text-white desk:hidden"
         >
-          {open ? <X size={26} strokeWidth={1.75} /> : <Menu size={26} strokeWidth={1.75} />}
-        </button>
-      </div>
-
-      {/* Full-screen mobile dropdown (Hostinger isMobileMenuDropdownFullScreen). */}
-      <div
-        id="mobile-menu"
-        className={`fixed inset-x-0 top-[93px] bottom-0 z-40 bg-page transition-opacity duration-200 desk:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-        hidden={!open}
-      >
-        <nav aria-label="Mobile">
-          <ul className="flex flex-col items-end gap-8 px-6 pt-8">
-            {MAIN_NAV.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`font-body text-[14px] leading-[1.4] text-black underline-offset-[6px] ${
-                    isActive(item.href) ? "underline" : ""
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
+          <nav aria-label="Mobile">
+            <ul className="divide-y divide-white/10">
+              {MAIN_NAV.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`block py-4 text-[15px] font-medium tracking-[0.02em] uppercase ${isActive(item.href) ? "text-hero-label" : ""}`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-8 space-y-3 text-[14px] text-white/80">
+            <a href={telLink} className="flex items-center gap-3">
+              <Phone aria-hidden size={16} /> {SITE.phone.display}
+            </a>
+            <a href={mailLink} className="flex items-center gap-3 break-all">
+              <Mail aria-hidden size={16} /> {SITE.email}
+            </a>
+            <p className="flex items-center gap-3">
+              <WhatsAppIcon className="h-4 w-4" /> {SITE.whatsapp.display}
+            </p>
+          </div>
+          <Link href={ROUTES.contact} className="mt-8 inline-flex h-[52px] items-center rounded-full bg-base px-7 font-semibold text-white">
+            Get A Quote
+          </Link>
+        </div>
+      </header>
+    </>
   );
 }
