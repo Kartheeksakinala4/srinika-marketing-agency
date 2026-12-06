@@ -50,7 +50,7 @@ export function PageHero({ eyebrow, title, text, actions, image, badge, breadcru
         </div>
 
         {image && (
-          <div className="relative mx-auto w-full max-w-[460px]">
+          <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[460px]">
             <div className="aspect-square rounded-full border-[10px] border-base bg-white p-0 shadow-image">
               <SlotImage slot={image} priority sizes="(min-width: 920px) 460px, 90vw" className="h-full w-full rounded-full" />
             </div>

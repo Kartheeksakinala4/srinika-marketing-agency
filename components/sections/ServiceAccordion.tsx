@@ -17,7 +17,7 @@ export function ServiceAccordionCard({ service, index }: { service: ServiceDetai
   return (
     <details className="group relative overflow-hidden rounded-[10px] border border-line bg-white shadow-card transition-shadow open:shadow-card-hover">
       <summary className="relative cursor-pointer list-none p-7 [&::-webkit-details-marker]:hidden">
-        <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-[10px] bg-base text-[26px] shadow-button">
+        <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-[10px] bg-base text-[26px] text-white shadow-button">
           {service.icon}
         </span>
         <h4 className="mt-6 text-[20px] leading-[1.35] font-bold uppercase">{service.title}</h4>
