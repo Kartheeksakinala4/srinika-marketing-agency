@@ -49,9 +49,24 @@ export function PageHero({ eyebrow, title, text, actions, image, badge, breadcru
           {actions && <div className={`mt-9 flex flex-wrap gap-3 ${image ? "" : "justify-center"}`}>{actions}</div>}
         </div>
 
-        {image && (
-          <div className="relative mx-auto w-full max-w-[460px]">
-            <div className="aspect-square rounded-full border-[10px] border-base bg-white p-0 shadow-image">
+        {image && image.wide && (
+          // Wide banner with built-in text: shown uncropped in a framed 16:9 card.
+          <div className="relative mx-auto w-full max-w-[640px]">
+            <span aria-hidden className="absolute -right-3 -bottom-3 h-full w-full rounded-[18px] bg-base" />
+            <SlotImage
+              slot={image}
+              priority
+              width={1600}
+              height={900}
+              sizes="(min-width: 920px) 560px, 95vw"
+              className="relative aspect-video w-full rounded-[18px] border-[6px] border-white shadow-image"
+            />
+          </div>
+        )}
+
+        {image && !image.wide && (
+          <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[460px]">
+            <div className={`aspect-square rounded-full ${image.round ? "shadow-image" : "border-[10px] border-base bg-white shadow-image"}`}>
               <SlotImage slot={image} priority sizes="(min-width: 920px) 460px, 90vw" className="h-full w-full rounded-full" />
             </div>
             {badge && (

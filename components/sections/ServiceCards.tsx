@@ -33,9 +33,8 @@ export function ServiceCards({ cards, images, viewMore }: { cards: ServiceCard[]
               <Link
                 href={card.href}
                 className="mt-6 inline-flex w-fit items-center gap-2 rounded-md bg-soft px-4 py-2 text-[14px] font-medium text-ink transition-colors group-hover:bg-base group-hover:text-white"
-                aria-label={`Learn more about ${card.title}`}
               >
-                Learn more <ArrowRight aria-hidden size={14} />
+                Learn more<span className="sr-only"> about {card.title}</span> <ArrowRight aria-hidden size={14} />
               </Link>
               <span aria-hidden className="text-outline-navy absolute right-5 bottom-3 text-[64px] leading-none font-bold">
                 {String(i + 1).padStart(2, "0")}

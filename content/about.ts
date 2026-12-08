@@ -18,7 +18,7 @@ export const FOUNDER = {
   title: "The Person Behind Srinika Marketing Agency",
   name: "Navya Vaddem",
   role: "Founder & Digital Marketing Strategist",
-  image: "/images/founder-navya-vaddem.jpg",
+  image: "/images/founder-navya-vaddem-portrait.jpg",
   imageAlt: "Navya Vaddem, Founder & Digital Marketing Strategist at Srinika Marketing Agency",
   bio: [
     "With hands-on experience in Digital Marketing, SEO, Website Development, Google Ads, Meta Ads, Local SEO, and Branding, Navya founded Srinika Marketing Agency with a mission to help businesses establish a powerful online presence and generate measurable business growth.",

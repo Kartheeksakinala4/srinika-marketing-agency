@@ -16,7 +16,7 @@ export function ExpertiseSection() {
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {EXPERTISE.roles.map((r) => (
               <li key={r.name} className="flex items-center gap-4">
-                <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-base text-[22px] shadow-button">
+                <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-base text-[22px] text-white shadow-button">
                   {r.icon}
                 </span>
                 <span className="text-[16px] font-semibold text-ink uppercase">{r.name}</span>

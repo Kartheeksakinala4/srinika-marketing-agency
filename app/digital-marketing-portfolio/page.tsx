@@ -3,6 +3,7 @@ import { Award, Briefcase, Smile } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlotImage } from "@/components/ui/SlotImage";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { PORTFOLIO_PROJECTS_HEADING, PortfolioProjects } from "@/components/sections/PortfolioProjects";
@@ -26,9 +27,25 @@ export default function PortfolioPage() {
         eyebrow={PORTFOLIO_HERO.eyebrow}
         title={PORTFOLIO_HERO.title}
         text={PORTFOLIO_HERO.text}
-        image={IMAGES.portfolioHero}
         actions={<Button href={PORTFOLIO_HERO.button.href}>{PORTFOLIO_HERO.button.label}</Button>}
       />
+
+      {/* "Our Work / Portfolio" overview graphic, shown large so its text stays readable. */}
+      <section className="bg-white">
+        <Container className="pt-16 pb-10 desk:pt-24 desk:pb-16">
+          <a href={IMAGES.portfolioHero.src ?? "#"} target="_blank" rel="noopener noreferrer" className="group relative block">
+            <span aria-hidden className="absolute -right-3 -bottom-3 h-full w-full rounded-[18px] bg-base" />
+            <SlotImage
+              slot={IMAGES.portfolioHero}
+              width={1600}
+              height={900}
+              sizes="(min-width: 1232px) 1200px, 100vw"
+              className="relative aspect-video w-full rounded-[18px] border-[6px] border-white shadow-image"
+            />
+            <span className="sr-only">Open the portfolio overview at full size</span>
+          </a>
+        </Container>
+      </section>
 
       <section id="portfolio" className="bg-lines bg-soft">
         <Container className="py-20 desk:py-28">

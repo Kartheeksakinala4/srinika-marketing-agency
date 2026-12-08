@@ -57,7 +57,7 @@ export default function HomePage() {
             <div className="absolute right-0 bottom-0 w-[52%] rounded-[10px] border-[8px] border-white shadow-image">
               <SlotImage slot={IMAGES.homeAboutSecondary} sizes="260px" className="aspect-square w-full rounded-[4px]" />
             </div>
-            <div className="absolute bottom-6 left-0 flex items-center gap-3 rounded-full border-2 border-base bg-white px-5 py-3 shadow-card">
+            <div className="absolute bottom-6 left-0 hidden items-center gap-3 rounded-full sm:flex border-2 border-base bg-white px-5 py-3 shadow-card">
               <Headset aria-hidden className="h-8 w-8 text-base" strokeWidth={1.6} />
               <div>
                 <p className="text-[26px] leading-none font-bold text-ink">{HOME_RESULTS.stats[2].value}</p>
@@ -69,22 +69,22 @@ export default function HomePage() {
           <div>
             <SectionHeading eyebrow={HOME_RESULTS.eyebrow} title={HOME_RESULTS.title} align="left" />
             <p className="mt-6">{HOME_RESULTS.text}</p>
-            <dl className="mt-8 divide-y divide-line">
+            <ul className="mt-8 divide-y divide-line">
               {HOME_RESULTS.stats.map((s, i) => {
                 const Icon = STAT_ICONS[i];
                 return (
-                  <div key={s.value} className="flex items-center gap-5 py-5">
+                  <li key={s.value} className="flex items-center gap-5 py-5">
                     <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-lavender text-base">
                       <Icon size={26} strokeWidth={1.7} />
                     </span>
-                    <div className="flex flex-col-reverse">
-                      <dt className="text-[15px]">{s.label}</dt>
-                      <dd className="text-[28px] leading-tight font-bold text-ink">{s.value}</dd>
-                    </div>
-                  </div>
+                    <p className="flex flex-col">
+                      <strong className="text-[28px] leading-tight font-bold text-ink">{s.value}</strong>
+                      <span className="text-[15px]">{s.label}</span>
+                    </p>
+                  </li>
                 );
               })}
-            </dl>
+            </ul>
             <Button href={ROUTES.contact} className="mt-8">
               Get In Touch <ArrowRight aria-hidden size={18} />
             </Button>

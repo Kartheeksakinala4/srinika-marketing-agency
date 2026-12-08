@@ -102,7 +102,7 @@ export default function LandingPage() {
           <ul className="mt-14 grid gap-7 md:grid-cols-3">
             {LANDING_WHY.items.map((w) => (
               <li key={w.title} className="rounded-[10px] border border-line bg-white p-8 text-center shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover">
-                <span aria-hidden className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-[6px] border-lavender bg-base text-[30px] shadow-button">
+                <span aria-hidden className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-[6px] border-lavender bg-base text-[30px] text-white shadow-button">
                   {w.icon}
                 </span>
                 <h3 className="mt-6 text-[20px] font-bold uppercase">{w.title}</h3>
