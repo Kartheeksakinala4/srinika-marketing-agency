@@ -24,7 +24,7 @@ export function Footer() {
       <Container className="grid gap-10 py-16 md:grid-cols-2 desk:grid-cols-[1.3fr_0.8fr_1fr_1.1fr] desk:gap-12 desk:py-20">
         <div>
           <Link href="/" className="flex items-center gap-3">
-            <Image src={SITE.logo} alt={`${SITE.name} logo`} width={56} height={56} className="h-14 w-14 rounded-lg bg-white p-1" />
+            <Image src="/images/srinika-marketing-agency-logo-trimmed.png" alt={`${SITE.name} logo`} width={506} height={252} className="h-14 w-auto rounded-lg bg-white px-2 py-1" />
             <span className="font-heading text-[20px] leading-tight font-bold text-white">{SITE.name}</span>
           </Link>
           <p className="mt-6 text-[15px] leading-[1.75]">{SITE.description}</p>
@@ -79,11 +79,6 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <Clock aria-hidden size={18} className="mt-1 shrink-0 text-hero-label" /> {SITE.hours.display}
-            </li>
-            <li>
-              <Link href="/" className="flex gap-3 hover:text-white">
-                <span aria-hidden className="w-[18px]" /> {SITE.displayUrl}
-              </Link>
             </li>
           </ul>
         </div>
