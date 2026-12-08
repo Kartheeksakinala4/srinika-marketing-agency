@@ -95,7 +95,13 @@ export default function ContactPage() {
       {/* FAQ — image + accordion */}
       <section className="bg-lines bg-soft">
         <Container className="grid items-center gap-12 py-20 desk:grid-cols-[0.9fr_1.1fr] desk:gap-16 desk:py-28">
-          <SlotImage slot={IMAGES.contactFaq} sizes="(min-width: 920px) 480px, 90vw" className="aspect-[4/5] w-full rounded-[24px] shadow-image" />
+          <SlotImage
+            slot={IMAGES.contactFaq}
+            sizes="(min-width: 920px) 480px, 90vw"
+            width={1254}
+            height={1254}
+            className="mx-auto aspect-square w-full max-w-[480px] rounded-full shadow-image"
+          />
           <div>
             <SectionHeading eyebrow={CONTACT_FAQ.eyebrow} title={CONTACT_FAQ.title} align="left" />
             <div className="mt-10">

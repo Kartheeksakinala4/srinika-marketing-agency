@@ -12,9 +12,9 @@ export function FounderSection() {
       <Container className="py-20 desk:py-28">
         <SectionHeading eyebrow={FOUNDER.eyebrow} title={FOUNDER.title} />
         <div className="mt-14 grid items-center gap-12 desk:grid-cols-[0.9fr_1.1fr] desk:gap-16">
-          <div className="bg-dots relative pr-6 pb-6">
-            <SlotImage slot={IMAGES.founder} sizes="(min-width: 920px) 480px, 90vw" width={700} height={700} className="aspect-square w-full rounded-[10px] shadow-image" />
-            <span aria-hidden className="absolute top-8 right-0 h-[60%] w-3 rounded bg-base" />
+          <div className="bg-dots relative mx-auto w-full max-w-[480px] rounded-full p-4">
+            {/* The founder portrait already has its own circular frame. */}
+            <SlotImage slot={IMAGES.founder} sizes="(min-width: 920px) 480px, 90vw" width={1254} height={1254} className="aspect-square w-full rounded-full shadow-image" />
           </div>
           <div>
             <h3 className="text-[26px] font-bold uppercase">{FOUNDER.name}</h3>
