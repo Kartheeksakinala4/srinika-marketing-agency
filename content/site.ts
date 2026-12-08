@@ -12,8 +12,8 @@ export const SITE = {
     "Helping businesses grow with result-driven digital marketing solutions. From SEO and website development to Google Ads, Meta Ads, Google Business Profile optimization, and social media marketing, we help brands increase visibility, generate quality leads, and achieve sustainable growth.",
   /** Phone number for calls (tel: links, footer). */
   phone: {
-    e164: "+919515829685",
-    display: "+91 9515 829685",
+    e164: "+919515260584",
+    display: "+91 9515 260584",
   },
   /** WhatsApp number (floating button and WhatsApp CTAs). */
   whatsapp: {
