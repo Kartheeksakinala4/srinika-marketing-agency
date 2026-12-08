@@ -37,7 +37,7 @@ export function Header() {
     <>
       {/* Top contact bar */}
       <div className="hidden bg-base text-white md:block">
-        <div className="mx-auto flex h-10 max-w-[1232px] items-center justify-between px-4 text-[13px]">
+        <div className="mx-auto flex h-10 max-w-[1352px] items-center justify-between px-4 text-[13px]">
           <span className="flex items-center gap-2">
             <Clock aria-hidden size={14} /> {SITE.hours.display}
           </span>
@@ -53,18 +53,25 @@ export function Header() {
       </div>
 
       <header className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? "shadow-[0_6px_24px_rgba(30,41,59,0.08)]" : ""}`}>
-        <div className="mx-auto flex h-[76px] max-w-[1232px] items-center justify-between px-4 desk:h-[100px]">
-          <Link href="/" aria-label={`${SITE.name} — Home`} className="flex shrink-0 items-center gap-3">
-            <Image src={SITE.logo} alt={`${SITE.name} logo`} width={64} height={64} priority className="h-12 w-12 desk:h-16 desk:w-16" />
-            <span className="hidden font-heading text-[17px] leading-tight font-bold text-ink sm:block">
-              Srinika
-              <br />
-              <span className="text-[13px] font-medium text-gray">Marketing Agency</span>
+        <div className="mx-auto flex h-[76px] max-w-[1352px] items-center justify-between px-4 desk:h-[100px]">
+          <Link href="/" aria-label={`${SITE.name} — Home`} className="flex shrink-0 items-center gap-2 sm:gap-3">
+            {/* Trimmed logo (no white margin) so the SMA mark reads large. */}
+            <Image
+              src="/images/srinika-marketing-agency-logo-trimmed.png"
+              alt={`${SITE.name} logo`}
+              width={506}
+              height={252}
+              priority
+              className="h-9 w-auto min-[380px]:h-11 sm:h-12 desk:h-[60px]"
+            />
+            {/* Full name on one line; hidden on mid-size laptops (920–1279px) where the menu needs the room. */}
+            <span className="hidden font-heading text-[13px] leading-none font-extrabold min-[340px]:block min-[380px]:text-[15px] tracking-[0.02em] whitespace-nowrap text-ink uppercase sm:text-[18px] desk:hidden xl:block xl:text-[19px]">
+              {SITE.name}
             </span>
           </Link>
 
           <nav aria-label="Main" className="hidden desk:block">
-            <ul className="flex items-center gap-7 xl:gap-9">
+            <ul className="flex items-center gap-6 xl:gap-7 2xl:gap-9">
               {MAIN_NAV.map((item) => {
                 const active = isActive(item.href);
                 return (
